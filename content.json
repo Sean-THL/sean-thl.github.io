@@ -1047,6 +1047,9 @@
   "company_projects": [
     {
       "slug": "apple",
+      "image": "apple-watch-product.png",
+      "image_alt": "Three Apple Watch models with different cases, bands, and watch faces.",
+      "image_caption": "Apple Watch product image.",
       "name": "Apple",
       "role": "Product Design Engineering Intern · Apple Watch",
       "dates": "May–Sep 2026",
@@ -1075,6 +1078,9 @@
     },
     {
       "slug": "bellwether-industries",
+      "image": "bellwether-aircraft-concept.jpeg",
+      "image_alt": "Rendering of two Bellwether Industries aircraft concepts in flight.",
+      "image_caption": "Bellwether Industries aircraft concept rendering.",
       "name": "Bellwether Industries",
       "role": "Mechanical Engineering Intern",
       "dates": "Aug–Oct 2024",

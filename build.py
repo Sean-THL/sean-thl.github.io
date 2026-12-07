@@ -184,7 +184,10 @@ catalog += footer() + '</main></div></body></html>'
 for company in data.get("company_projects", []):
     target = ROOT / "companies" / company["slug"]
     target.mkdir(parents=True, exist_ok=True)
-    company_body = page_head(f'{company["name"]} project work', "../../") + '<div class="layout">' + sidebar("../../") + '<main id="main" class="company-detail"><a class="back-link" href="../../index.html#experience">← Work experience</a><header class="company-detail-header"><img src="../../assets/' + escape(company["logo"]) + '" alt="' + escape(company["logo_alt"]) + '"><div><p class="about-eyebrow">Selected internship work</p><h2>' + escape(company["name"]) + '</h2><p class="company-detail-role">' + escape(company["role"]) + ' · ' + escape(company["dates"]) + '</p><p>' + inline(company["intro"]) + '</p><p class="company-confidentiality">' + inline(company["note"]) + '</p></div></header><section class="company-project-list"><h3>Project work</h3>'
+    company_body = page_head(f'{company["name"]} project work', "../../") + '<div class="layout">' + sidebar("../../") + '<main id="main" class="company-detail"><a class="back-link" href="../../index.html#experience">← Work experience</a><header class="company-detail-header"><img src="../../assets/' + escape(company["logo"]) + '" alt="' + escape(company["logo_alt"]) + '"><div><p class="about-eyebrow">Selected internship work</p><h2>' + escape(company["name"]) + '</h2><p class="company-detail-role">' + escape(company["role"]) + ' · ' + escape(company["dates"]) + '</p><p>' + inline(company["intro"]) + '</p><p class="company-confidentiality">' + inline(company["note"]) + '</p></div></header>'
+    if company.get("image"):
+        company_body += '<figure class="detail-image"><img src="../../assets/' + escape(company["image"]) + '" alt="' + escape(company.get("image_alt", company["name"])) + '"><figcaption>' + escape(company.get("image_caption", "")) + '</figcaption></figure>'
+    company_body += '<section class="company-project-list"><h3>Project work</h3>'
     for index, project in enumerate(company["projects"], 1):
         company_body += f'<article class="company-project"><span>{index:02d}</span><div><h3>{escape(project["title"])}</h3><p>{inline(project["summary"])}</p></div></article>'
     company_body += '</section>' + footer() + '</main></div></body></html>'
