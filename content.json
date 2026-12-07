@@ -264,7 +264,7 @@
       ],
       "card_summary": "Work on TEG-SLAM extends Wild-GS SLAM with temporal information to improve trajectory estimation and scene reconstruction. The project includes memory-aware pose estimation, Lie-group state updates and temporal feature integration within a 3D Gaussian SLAM optimization pipeline.",
       "affiliation": "University of Michigan",
-      "time": "Oct 2025–present",
+      "time": "Mar–May 2026",
       "keywords": [
         "SLAM",
         "3D Gaussian Splatting",
@@ -1022,7 +1022,7 @@
       "company_slug": "apple",
       "bullets": [
         "Supported Apple Watch NPI builds through failure, tolerance and validation analysis.",
-        "Built an LLM-assisted tolerance tool that cut engineering workflow time by 87%.",
+        "Built an LLM-assisted tolerance tool that cut engineering workflow time by 77%.",
         "Designed automated water-seal fixture control, reducing test cycle time by 91%.",
         "Built computer-vision inspection and supported cross-functional reliability work."
       ]
@@ -1064,7 +1064,7 @@
         },
         {
           "title": "LLM-Assisted Engineering Application",
-          "summary": "Developed an LLM-assisted tolerance-analysis tool that reduced the time required for an engineering workflow by 87%. The application organized engineering inputs and accelerated a repeatable analysis process."
+          "summary": "Developed an LLM-assisted tolerance-analysis tool that reduced the time required for an engineering workflow by 77%. The application organized engineering inputs and accelerated a repeatable analysis process."
         },
         {
           "title": "Automated Water-Seal Test Platform Control",
