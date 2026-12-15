@@ -119,7 +119,7 @@
       "name": "From Pixels to 3D: Gaussian Splatting & VGGT for Robot Perception",
       "category": "Course project · 3D perception and reconstruction",
       "image": "project-pixels-to-3d-vggt.png",
-      "cover_image": "project-pixels-to-3d-cover.svg",
+      "cover_image": "project-pixels-to-3d-cover.jpg",
       "cover_alt": "Actual 3DGS novel-view rendering beside VGGT reconstructed room geometry from the lab experiments.",
       "alt": "VGGT reconstruction from 4 versus 16 views, compared with ground-truth mesh samples and colored by geometric error.",
       "caption": "Actual VGGT reconstructions of ScanNet++ scene a08dda47a8. Four versus sixteen views, with camera-derived Sim(3) alignment and ground-truth-assisted scale. Colors show point-to-ground-truth error; geometry is evaluated at a 5 cm threshold.",

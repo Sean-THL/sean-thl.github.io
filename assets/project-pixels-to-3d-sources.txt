@@ -12,5 +12,6 @@ project-pixels-to-3d-surface.png:
 evidence/part_c/scannetpp_c_16views/geometry/surface_vs_gt.png
 
 The generated SVG cover arranges cropped views of the rendering and VGGT figures.
+The live cover is its optimized JPEG export for broad browser compatibility.
 The complete original figures are retained on the project page.
 ScanNet++ data and evaluation scope follow the source repository README.
