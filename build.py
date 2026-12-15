@@ -19,15 +19,10 @@ def build_reconstruction_cover():
         return
     rgb = 'data:image/png;base64,' + base64.b64encode(rendering.read_bytes()).decode('ascii')
     cloud = 'data:image/png;base64,' + base64.b64encode(geometry.read_bytes()).decode('ascii')
-    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750" role="img" aria-label="Actual 3D Gaussian Splatting rendering and VGGT reconstruction from the ROB599 Lab 1 experiments">
-<rect width="1200" height="750" fill="#f6f8fb"/>
-<g font-family="Arial, sans-serif" fill="#142743"><text x="38" y="76" font-size="53" font-weight="700">From Pixels to 3D</text><text x="40" y="119" font-size="25">Gaussian Splatting + VGGT · Robot Perception</text></g>
-<rect x="34" y="148" width="552" height="492" rx="8" fill="white"/>
-<rect x="614" y="148" width="552" height="492" rx="8" fill="white"/>
-<svg x="44" y="160" width="532" height="440" viewBox="2014 66 990 740" preserveAspectRatio="xMidYMid meet" overflow="hidden"><image width="3015" height="817" href="{rgb}"/></svg>
-<svg x="628" y="160" width="524" height="440" viewBox="1780 196 535 420" preserveAspectRatio="xMidYMid meet" overflow="hidden"><image width="2400" height="1400" href="{cloud}"/></svg>
-<g font-family="Arial, sans-serif" fill="#142743" font-size="23" font-weight="700"><text x="56" y="623">3DGS · Novel-view rendering</text><text x="638" y="623">VGGT · Reconstructed geometry</text></g>
-<g font-family="Arial, sans-serif" fill="#526174" font-size="20"><text x="40" y="691">ScanNet++ · 16 input views · Actual experiment outputs</text><text x="40" y="724">VGGT colors show geometric error; scale is ground-truth-assisted.</text></g></svg>'''
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="470" viewBox="0 0 1200 470" role="img" aria-label="Actual 3D Gaussian Splatting rendering and VGGT reconstruction from the ROB599 Lab 1 experiments">
+<rect width="1200" height="470" fill="white"/>
+<svg x="0" y="14" width="590" height="441" viewBox="2014 66 990 740" preserveAspectRatio="xMidYMid meet" overflow="hidden"><image width="3015" height="817" href="{rgb}"/></svg>
+<svg x="610" y="22" width="590" height="427" viewBox="1710 200 650 470" preserveAspectRatio="xMidYMid meet" overflow="hidden"><image width="2400" height="1400" href="{cloud}"/></svg></svg>'''
     (assets / "project-pixels-to-3d-cover.svg").write_text(svg, encoding="utf-8")
 
 
