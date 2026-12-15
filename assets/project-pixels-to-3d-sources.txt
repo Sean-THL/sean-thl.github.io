@@ -1,0 +1,16 @@
+Project: ROB 498/599 Lab 1, Sean-THL/ROB599-Lab1
+Source repository: https://github.com/Sean-THL/ROB599-Lab1
+The portfolio uses saved experiment outputs, not synthetic reconstruction imagery.
+
+project-pixels-to-3d-rendering.png:
+evidence/part_c/comparisons/frame_010250_gt_100_10000.png
+
+project-pixels-to-3d-vggt.png:
+evidence/part_d/comparisons/vggt_4_vs_16_geometry.png
+
+project-pixels-to-3d-surface.png:
+evidence/part_c/scannetpp_c_16views/geometry/surface_vs_gt.png
+
+The generated SVG cover arranges cropped views of the rendering and VGGT figures.
+The complete original figures are retained on the project page.
+ScanNet++ data and evaluation scope follow the source repository README.

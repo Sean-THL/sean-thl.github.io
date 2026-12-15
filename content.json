@@ -84,6 +84,7 @@
     "Pour-over coffee"
   ],
   "featured_projects": [
+    "pixels-to-3d",
     "safe-visual-navigation",
     "seamlis",
     "gaussian-aerial",
@@ -96,6 +97,7 @@
     "robot-arm"
   ],
   "project_order": [
+    "pixels-to-3d",
     "safe-visual-navigation",
     "seamlis",
     "uncertainty-aware-dino-wm",
@@ -111,6 +113,50 @@
     "crazyflie-mpc"
   ],
   "projects": [
+    {
+      "slug": "pixels-to-3d",
+      "categories": ["perception"],
+      "name": "From Pixels to 3D: Gaussian Splatting & VGGT for Robot Perception",
+      "category": "Course project · 3D perception and reconstruction",
+      "image": "project-pixels-to-3d-vggt.png",
+      "cover_image": "project-pixels-to-3d-cover.svg",
+      "cover_alt": "Actual 3DGS novel-view rendering beside VGGT reconstructed room geometry from the lab experiments.",
+      "alt": "VGGT reconstruction from 4 versus 16 views, compared with ground-truth mesh samples and colored by geometric error.",
+      "caption": "Actual VGGT reconstructions of ScanNet++ scene a08dda47a8. Four versus sixteen views, with camera-derived Sim(3) alignment and ground-truth-assisted scale. Colors show point-to-ground-truth error; geometry is evaluated at a 5 cm threshold.",
+      "summary": "Comparing how 3D Gaussian Splatting and VGGT recover scene appearance and geometry—and what those representations mean for robot collision checking.",
+      "card_summary": "Evaluated 3DGS rendering, VGGT reconstruction, semantic segmentation, and TSDF collision checking on ScanNet++. Studied optimization budget and input-view count, linking reconstruction quality with geometric accuracy, query speed, and collision errors.",
+      "affiliation": "University of Michigan · ROB 498/599 · Lab 1",
+      "keywords": ["3D Gaussian Splatting", "VGGT", "3D Reconstruction", "Collision Checking"],
+      "research_question": "How do optimization-based Gaussian Splatting and feed-forward VGGT reconstruction trade visual quality, geometric fidelity, and computation—and how do those differences affect robot collision checking?",
+      "my_contribution": [
+        "Ran a reproducible ScanNet++ comparison using 16 common input views for 3DGS, VGGT, and TSDF, plus 25 held-out views for rendering evaluation.",
+        "Trained semantic segmentation models at 2, 5, and 10 cm voxel sizes on a 20-scene training subset with 10 validation scenes and 100 classes.",
+        "Compared 100 versus 10,000 optimization steps for 3DGS and 4, 8, 12, and 16 input views for VGGT, recording visual, geometric, runtime, and memory metrics.",
+        "Evaluated all four representations on 2,000 common observed collision queries for a robot radius of 0.15 m, and studied Gaussian-opacity sensitivity."
+      ],
+      "results_status": [
+        "With 16 input views, increasing 3DGS optimization from 100 to 10,000 steps raised mean held-out PSNR from 8.39 to 12.22 dB and SSIM from 0.458 to 0.575, averaged across 25 views.",
+        "VGGT geometry F-score at 5 cm increased from 0.224 with 4 views to 0.638 with 16 views. Scale is assisted by ground-truth camera alignment; this is not an evaluation of unassisted metric-scale recovery.",
+        "Results cover one evaluation scene, seed 42, and one trial per setting on an RTX 4090. The repository contains the original metrics, selected figures, exact settings, and reproduction commands.",
+        "[View source code, experiment records, and reproduction guide on GitHub](https://github.com/Sean-THL/ROB599-Lab1)"
+      ],
+      "gallery": [
+        {
+          "title": "3DGS Rendering: Optimization Budget",
+          "image": "project-pixels-to-3d-rendering.png",
+          "alt": "Ground-truth RGB beside 3D Gaussian Splatting rendering after 100 and 10,000 optimization steps.",
+          "caption": "The same held-out view after 100 and 10,000 optimization steps, using the same 16 training views. This image is one example; reported PSNR and SSIM are averages across 25 held-out views.",
+          "wide": true
+        },
+        {
+          "title": "3DGS Geometry Against Ground Truth",
+          "image": "project-pixels-to-3d-surface.png",
+          "alt": "Extracted Gaussian centers in red over ground-truth mesh samples in gray, shown from three projections.",
+          "caption": "Extracted Gaussian centers compared with ground-truth mesh samples. Appearance quality and geometric fidelity are evaluated separately.",
+          "wide": true
+        }
+      ]
+    },
     {
       "slug": "safe-visual-navigation",
       "categories": ["perception"],

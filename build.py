@@ -3,10 +3,35 @@ from pathlib import Path
 import html
 import json
 import re
+import base64
 
 ROOT = Path(__file__).resolve().parent
 data = json.loads((ROOT / "content.json").read_text(encoding="utf-8"))
 escape = lambda value: html.escape(str(value), quote=True)
+
+
+def build_reconstruction_cover():
+    """Arrange real experiment figures as a self-contained vector cover."""
+    assets = ROOT / "assets"
+    rendering = assets / "project-pixels-to-3d-rendering.png"
+    geometry = assets / "project-pixels-to-3d-vggt.png"
+    if not rendering.exists() or not geometry.exists():
+        return
+    rgb = 'data:image/png;base64,' + base64.b64encode(rendering.read_bytes()).decode('ascii')
+    cloud = 'data:image/png;base64,' + base64.b64encode(geometry.read_bytes()).decode('ascii')
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750" role="img" aria-label="Actual 3D Gaussian Splatting rendering and VGGT reconstruction from the ROB599 Lab 1 experiments">
+<rect width="1200" height="750" fill="#f6f8fb"/>
+<g font-family="Arial, sans-serif" fill="#142743"><text x="38" y="76" font-size="53" font-weight="700">From Pixels to 3D</text><text x="40" y="119" font-size="25">Gaussian Splatting + VGGT · Robot Perception</text></g>
+<rect x="34" y="148" width="552" height="492" rx="8" fill="white"/>
+<rect x="614" y="148" width="552" height="492" rx="8" fill="white"/>
+<svg x="44" y="160" width="532" height="440" viewBox="2014 66 990 740" preserveAspectRatio="xMidYMid meet"><image width="3015" height="817" href="{rgb}"/></svg>
+<svg x="628" y="160" width="524" height="440" viewBox="1780 196 535 420" preserveAspectRatio="xMidYMid meet"><image width="2400" height="1400" href="{cloud}"/></svg>
+<g font-family="Arial, sans-serif" fill="#142743" font-size="23" font-weight="700"><text x="56" y="623">3DGS · Novel-view rendering</text><text x="638" y="623">VGGT · Reconstructed geometry</text></g>
+<g font-family="Arial, sans-serif" fill="#526174" font-size="20"><text x="40" y="691">ScanNet++ · 16 input views · Actual experiment outputs</text><text x="40" y="724">VGGT colors show geometric error; scale is ground-truth-assisted.</text></g></svg>'''
+    (assets / "project-pixels-to-3d-cover.svg").write_text(svg, encoding="utf-8")
+
+
+build_reconstruction_cover()
 
 
 def inline(value):
@@ -90,7 +115,8 @@ def gallery_item(item, prefix="../../"):
         media = f'<video controls muted loop playsinline preload="metadata"{poster}><source src="{prefix}videos/{escape(item["video"])}" type="video/mp4"></video>'
     else:
         media = f'<img src="{prefix}assets/{escape(item["image"])}" alt="{escape(item.get("alt", "Project media"))}" loading="lazy">'
-    return f'<figure>{heading}{media}{caption}</figure>'
+    layout = ' style="grid-column:1/-1"' if item.get("wide") else ""
+    return f'<figure{layout}>{heading}{media}{caption}</figure>'
 
 
 def logo_entry(item, css_class="entry-row"):
