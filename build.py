@@ -37,7 +37,7 @@ def inline(value):
 
 
 def page_head(title, prefix=""):
-    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="{escape(data['meta_description'])}"><title>{escape(title)} | {escape(data['short_name'])}</title><link rel="stylesheet" href="{prefix}style.css?v=desktop-scale-90"><script src="{prefix}script.js?v=personal-map-static-3" defer></script></head><body><a class="skip" href="#main">Skip to content</a>'''
+    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="{escape(data['meta_description'])}"><title>{escape(title)} | {escape(data['short_name'])}</title><link rel="stylesheet" href="{prefix}style.css?v=report-case-studies-1"><script src="{prefix}script.js?v=personal-map-static-3" defer></script></head><body><a class="skip" href="#main">Skip to content</a>'''
 
 
 def sidebar(prefix=""):
@@ -152,6 +152,26 @@ def project_section(title, content):
     return f'<section class="project-evidence"><h3>{escape(title)}</h3>{body}</section>'
 
 
+def case_study_sections(project):
+    sections = []
+    for item in project.get("case_study", []):
+        body = "".join(f'<p>{inline(text)}</p>' for text in item.get("paragraphs", []))
+        if item.get("bullets"):
+            body += '<ul class="contribution-list">' + "".join(f'<li>{inline(text)}</li>' for text in item["bullets"]) + '</ul>'
+        if item.get("table"):
+            table = item["table"]
+            headings = "".join(f'<th scope="col">{escape(cell)}</th>' for cell in table["headers"])
+            rows = "".join('<tr>' + f'<th scope="row">{escape(row[0])}</th>' + "".join(f'<td>{escape(cell)}</td>' for cell in row[1:]) + '</tr>' for row in table["rows"])
+            body += f'<div class="evidence-table-wrap" role="region" aria-label="{escape(table["caption"])}" tabindex="0"><table class="evidence-table"><caption>{escape(table["caption"])}</caption><thead><tr>{headings}</tr></thead><tbody>{rows}</tbody></table></div>'
+        if item.get("source_page"):
+            document = project["documents"][0]
+            href = '../../assets/' + escape(document["file"]) + '#page=' + str(item["source_page"])
+            label = item.get("source_label", f'Report · page {item["source_page"]}')
+            body += f'<p class="evidence-source"><a href="{href}" target="_blank" rel="noopener noreferrer">{escape(label)} ↗</a></p>'
+        sections.append(f'<section class="project-evidence"><h3>{escape(item["title"])}</h3>{body}</section>')
+    return "".join(sections)
+
+
 parts = [page_head("Robotics & Mechanical Engineering"), '<div class="layout">', sidebar(), '<main id="main">']
 parts += ['<section id="about"><h2>About</h2>'] + [f'<p>{inline(text)}</p>' for text in data["about"]]
 parts += [f'<p class="interest-line"><strong>Research interests</strong> &nbsp; {escape(" · ".join(data["research_interests"]))}</p></section>']
@@ -234,6 +254,7 @@ for project in data["projects"]:
         body += project_section("Results & current status", project.get("results_status"))
     else:
         body += '<section><h3>Project overview</h3>' + "".join(f'<p>{inline(text)}</p>' for text in project["paragraphs"]) + '</section>'
+    body += case_study_sections(project)
     body += footer() + '</main></div></body></html>'
     (target / "index.html").write_text(body, encoding="utf-8")
 

@@ -160,21 +160,32 @@
     {
       "slug": "safe-visual-navigation",
       "documents": [
-        {"label": "Final Presentation — AE740 Team 2 (PDF)", "file": "AE740-Team2-FinalPresentation.pdf"}
+        {
+          "label": "Final Presentation — AE740 Team 2 (PDF)",
+          "file": "AE740-Team2-FinalPresentation.pdf"
+        }
       ],
-      "categories": ["perception"],
+      "categories": [
+        "perception"
+      ],
       "name": "Safe Visual Navigation for Multi-Robot Search & Rescue",
       "image": "project-safe-visual-navigation-pipeline.png",
       "cover_video": "safe-visual-navigation-transport.mp4",
       "cover_fit": "contain",
       "video_poster": "project-safe-visual-navigation-transport.jpg",
       "category": "Project · Multi-robot aerial autonomy",
-      "summary": "Work in progress on visual navigation and cooperative payload transport for multi-robot search-and-rescue applications.",
-      "card_summary": "Developing a four-UAV cooperative transport pipeline that connects visual obstacle perception, payload trajectory planning, coupled UAV–cable–payload dynamics, and state estimation. Ongoing work investigates MPC planning and CBF safety constraints for the vehicles, payload, and cables.",
-      "affiliation": "Multi-Robot Aerial Systems Project · Work in progress",
-      "keywords": ["Multi-Robot Systems", "Visual Navigation", "MPC", "CBF", "Cooperative Transport"],
+      "summary": "Hierarchical planning and control for four quadrotors transporting a cable-suspended rescue payload.",
+      "card_summary": "Built and evaluated a simulated four-quadrotor transport system using A*, MPPI, coupled MPC, and INDI tracking. The dense-forest demonstration reaches its goal at about 4.6 m/s; a perception extension uses RGB-D clearance checks to guide candidate-route selection.",
+      "affiliation": "University of Michigan · AE740 · Team 2",
+      "keywords": [
+        "Multi-Robot Systems",
+        "MPPI",
+        "MPC",
+        "INDI",
+        "RGB-D Perception"
+      ],
       "alt": "Proposed multi-UAV navigation pipeline with obstacle perception, payload reference trajectory, centralized MPC, UAV–cable–payload dynamics, EKF estimation, and safety constraints.",
-      "caption": "Proposed pipeline for navigation toward a known goal with unknown obstacles. Safety-filter integration and constraint allocation across the four UAVs remain under investigation.",
+      "caption": "Early system concept: obstacle perception, payload references, coupled transport dynamics, state estimation, and proposed safety constraints. The final presentation documents the later A*–MPPI–MPC–INDI hierarchy.",
       "gallery": [
         {
           "video": "safe-visual-navigation-v2.mp4",
@@ -184,11 +195,63 @@
         {
           "image": "project-safe-visual-navigation-baseline.png",
           "alt": "Updated cooperative transport pipeline connecting perception, payload reference trajectory, centralized MPC, four UAVs, trajectory tracking, a CBF-QP safety filter, and coupled UAV–cable–payload dynamics.",
-          "caption": "Updated baseline architecture with a trajectory-tracking controller and CBF-QP safety filter; perception inputs support obstacle-aware planning."
+          "caption": "Earlier baseline architecture exploring centralized MPC and a CBF-QP safety filter. The final design discussion compares CBF constraints with convex half-plane corridors."
         }
       ],
       "paragraphs": [
-        "This project investigates cooperative aerial navigation and payload transport for search-and-rescue applications. The proposed system uses environmental perception to locate obstacles in 3D and generate a payload reference trajectory, then connects centralized MPC planning with four UAVs, coupled UAV–cable–payload dynamics, and EKF state estimation in a closed loop. The current simulation demonstrates four-drone cooperative payload transport. Ongoing work focuses on integrating visual obstacle information and investigating CBF-based constraints for UAV–obstacle, payload–obstacle, and cable–obstacle separation, including how safety constraints should be allocated across the vehicles."
+        "Our team developed a simulation framework for four quadrotors transporting a cable-suspended humanoid payload through obstacles. The planning problem includes the entire formation: the payload, all four UAVs, and their cables. We combined an A* global route with MPPI local references, coupled MPC, and INDI tracking to balance obstacle visibility with real-time control. The final presentation documents a collision-free dense-forest demonstration at approximately 4.6 m/s and tests with mass mismatch and headwind. A separate perception extension connects live RGB-D mapping with clearance-filtered route candidates and language-guided route selection."
+      ],
+      "case_study": [
+        {
+          "title": "Design tradeoff: whole-formation safety",
+          "paragraphs": [
+            "Checking only the payload path can leave a UAV or cable in collision. We considered obstacle costs and constraints for all formation elements. Direct obstacle avoidance is nonconvex, while obstacle CBF constraints proved too restrictive in the studied configuration. Convex half-plane corridors offer a tractable alternative, but require conservative region choices and careful switching between regions."
+          ],
+          "source_page": 3,
+          "source_label": "Final presentation · slides 3–6"
+        },
+        {
+          "title": "Real-time planning hierarchy",
+          "paragraphs": [
+            "Long-horizon MPC became too slow when asked to plan around obstacles. The hierarchy separates that task: A* supplies the static route, MPPI proposes local references, coupled MPC tracks them while enforcing constraints, and INDI handles fast tracking. The measured solve times below refer to the demonstrated simulation with visualization."
+          ],
+          "source_page": 8,
+          "source_label": "Final presentation · slides 8–9",
+          "table": {
+            "caption": "Dense-forest simulation: controller rates and approximate solve times",
+            "headers": [
+              "Layer",
+              "Update rate",
+              "Solve time"
+            ],
+            "rows": [
+              [
+                "MPPI local planning",
+                "1 Hz",
+                "340 ms"
+              ],
+              [
+                "Coupled MPC",
+                "10 Hz",
+                "55 ms"
+              ],
+              [
+                "INDI tracking",
+                "100 Hz",
+                "1.3 ms"
+              ]
+            ]
+          }
+        },
+        {
+          "title": "Results, perception extension, and next steps",
+          "paragraphs": [
+            "The dense-forest scenario reaches the goal without collisions at approximately 4.6 m/s. The presentation also reports operation with 10% mass mismatch and a 3 m/s headwind. These are simulation demonstrations; broader repeated-trial evaluation and hardware deployment remain future work.",
+            "In the perception extension, depth observations build a local 3D map and screen candidate routes for clearance of the UAVs, cables, and stretcher. RGB observations and the operator instruction guide GPT's choice among eligible routes, with a hold option if none is suitable. Language-based selection supports route preference; geometric clearance checks and the downstream controller remain responsible for enforcing the modeled constraints."
+          ],
+          "source_page": 9,
+          "source_label": "Final presentation · results and perception, slides 9–11"
+        }
       ]
     },
     {
@@ -279,16 +342,21 @@
     },
     {
       "slug": "teg-slam",
-      "categories": ["perception"],
+      "categories": [
+        "perception"
+      ],
       "name": "TEG-SLAM",
       "documents": [
-        {"label": "Project report (PDF)", "file": "TEG-SLAM-Project-Report.pdf"}
+        {
+          "label": "Project report (PDF)",
+          "file": "TEG-SLAM-Project-Report.pdf"
+        }
       ],
       "image": "project-teg-slam-analysis.png",
       "cover_image": "project-teg-slam-pipeline.png",
       "cover_alt": "TEG-SLAM pipeline: temporal evidence accumulation, posterior-guided optimization, and Gaussian-level post-cleanup.",
       "category": "Project · Perception",
-      "summary": "Temporal evidence and memory-aware pose estimation in a 3D Gaussian SLAM pipeline.",
+      "summary": "Temporal dynamic evidence for camera tracking and cleaner Gaussian maps in changing scenes.",
       "tags": [
         "3DGS",
         "SLAM",
@@ -309,23 +377,81 @@
       "height": 944,
       "group": "robotics",
       "paragraphs": [
-        "TEG-SLAM extends Wild-GS SLAM with temporal evidence to improve camera trajectory estimation and scene reconstruction. Our contribution is a memory-aware pose-estimation module that incorporates information across successive frames, modifies Lie-group state updates, and integrates temporal features into the tracking and mapping optimization pipeline. Current evaluation against the Wild-GS SLAM baseline reports an 18% reduction in absolute trajectory error and 2–5% improvements in PSNR and SSIM. Ongoing work is documenting the evaluated datasets, sequence-level aggregation, and full protocol for reproducibility."
+        "TEG-SLAM asks how a monocular Gaussian SLAM system can remember dynamic objects after they stop moving or become occluded. Our team extended WildGS-SLAM with a temporal dynamic posterior: we warp past evidence into the current camera frame using SE(3) motion and depth, fuse it with uncertainty and optional semantic cues, and use the posterior to guide pose tracking, mapping, Gaussian insertion, and opacity decay. On the Wild-SLAM MoCap benchmark, Table II of our report shows mean ATE decreasing from 0.460 to 0.404 cm across ten sequences, with an approximately 18% reduction on the Crowd and Person subset. The project combines trajectory evaluation with reconstruction metrics and ablations to examine when temporal memory helps and where conservative filtering loses detail."
       ],
-      "card_summary": "Work on TEG-SLAM extends Wild-GS SLAM with temporal information to improve trajectory estimation and scene reconstruction. The project includes memory-aware pose estimation, Lie-group state updates and temporal feature integration within a 3D Gaussian SLAM optimization pipeline.",
+      "card_summary": "Extended WildGS-SLAM with motion-warped temporal evidence and posterior-guided tracking and mapping. Evaluated trajectory error and reconstruction quality on Wild-SLAM MoCap, with ablations of semantic cues, Gaussian insertion gating, and dynamic opacity decay.",
       "affiliation": "University of Michigan",
       "time": "Mar–May 2026",
       "keywords": [
         "SLAM",
         "3D Gaussian Splatting",
         "Pose Estimation"
+      ],
+      "case_study": [
+        {
+          "title": "Why temporal memory matters",
+          "paragraphs": [
+            "Frame-by-frame uncertainty can miss a person who pauses or an object that reappears. A bounded log-odds update accumulates dynamic evidence over time after warping the previous posterior into the current view. The resulting posterior downweights suspect pixels during tracking and mapping; insertion gating prevents uncertain observations from creating new Gaussians, while multi-view dynamic evidence gradually reduces the opacity of existing artifacts."
+          ],
+          "source_page": 2,
+          "source_label": "Report · method, pages 2–4"
+        },
+        {
+          "title": "Evaluation: trajectory and reconstruction",
+          "paragraphs": [
+            "The table below reproduces the aggregate rows of Table II, comparing TEG-SLAM with WildGS-SLAM on the same Wild-SLAM MoCap sequences. These are sequence averages; the Crowd + Person subset is shown separately from the full ten-sequence evaluation. Lower ATE and LPIPS are better; higher PSNR and SSIM are better."
+          ],
+          "source_page": 5,
+          "source_label": "Report · Table II, page 5",
+          "table": {
+            "caption": "Wild-SLAM MoCap: baseline → TEG-SLAM",
+            "headers": [
+              "Evaluation scope",
+              "ATE (cm) ↓",
+              "PSNR (dB) ↑",
+              "SSIM ↑",
+              "LPIPS ↓"
+            ],
+            "rows": [
+              [
+                "All 10 sequences",
+                "0.460 → 0.404",
+                "20.587 → 20.790",
+                "0.7831 → 0.7911",
+                "0.2090 → 0.1909"
+              ],
+              [
+                "Crowd + Person",
+                "0.550 → 0.450",
+                "20.795 → 21.250",
+                "0.8015 → 0.8165",
+                "0.1825 → 0.1685"
+              ]
+            ]
+          }
+        },
+        {
+          "title": "What the ablation reveals",
+          "paragraphs": [
+            "On iphone_wandering, the full pipeline improves tail-frame background PSNR from 18.102 to 18.418 dB relative to the semantic-prior baseline. The progressive ablation is not monotonic: insertion gating and opacity decay do not improve every metric in isolation. Their value depends on the accumulated posterior and the rest of the pipeline.",
+            "Benefits also vary by sequence. Ball has slightly higher trajectory error, while ANYmal2, Stones, and Table1 lose some PSNR or SSIM. Conservative filtering can suppress useful static detail, and temporal warping depends on depth and pose quality. The next step is to adapt filtering strength to observation quality rather than use the same conservatism everywhere."
+          ],
+          "source_page": 5,
+          "source_label": "Report · Tables III–IV and discussion, pages 5–6"
+        }
       ]
     },
     {
       "slug": "robot-arm",
       "documents": [
-        {"label": "5-DoF Robotics Arm Project Report (PDF)", "file": "5-DoF-Robotics-Arm-Report.pdf"}
+        {
+          "label": "5-DoF Robotics Arm Project Report (PDF)",
+          "file": "5-DoF-Robotics-Arm-Report.pdf"
+        }
       ],
-      "categories": ["perception"],
+      "categories": [
+        "perception"
+      ],
       "name": "5-DoF Robotics Arm Perception and Control",
       "image": "project-robot-arm.jpeg",
       "cover_video": "robot-arm.mp4",
@@ -344,10 +470,7 @@
       "height": 1069,
       "group": "robotics",
       "paragraphs": [
-        "This project connects computer vision with the motion of a 5-DoF robotic arm for semi-autonomous pick-and-place. An Intel RealSense RGB-D camera observes colored blocks in the workspace, while a Python pipeline combines visual detections, coordinate transformations and kinematic reasoning to identify reachable targets.",
-        "Intrinsic camera calibration relates image measurements to camera geometry, and extrinsic calibration aligns the camera with the robot coordinate frame. This alignment allows detected block locations to be interpreted in the same coordinate system used to command the arm.",
-        "OpenCV-based block detection identifies objects in the camera view. Product-of-exponentials kinematics describes the relationship between the arm’s joint configuration and end-effector pose, connecting the perception pipeline with physical manipulation.",
-        "The implementation brings together sensing, calibration and arm execution in a single workflow. The resume reports an average positional error of 1.9% for the project."
+        "We integrated calibrated Intel RealSense RGB-D sensing, OpenCV block detection, product-of-exponentials forward kinematics, and geometric inverse kinematics on an Interbotix ReactorX-200. The system supports teach-and-repeat and click-to-grab manipulation. Evaluation separates camera and detection errors from kinematic validation and task-level placement limitations."
       ],
       "research_question": "How can calibrated RGB-D perception and robot kinematics support reliable semi-autonomous pick-and-place with a 5-DoF arm?",
       "my_contribution": [
@@ -355,7 +478,7 @@
         "Performed intrinsic and extrinsic calibration to transform image measurements into the robot coordinate frame.",
         "Connected product-of-exponentials kinematics, target selection, and arm execution in one workflow."
       ],
-      "results_status": "The integrated system achieved an average positional error of 1.9% in the project evaluation.",
+      "results_status": "Forward-kinematics validation at four AprilTag target positions produced a mean positional error of 22.6 mm, reported as approximately 1.9% relative to the workspace scale. Teach-and-repeat ran for more than ten cycles; click-to-grab supported semi-autonomous sorting and alignment, with placement accuracy limiting reliable stacking.",
       "card_summary": "Integrated RGB-D perception, camera calibration and kinematic reasoning for a 5-DoF robotic arm. OpenCV-based block detection and calibrated coordinate transformations connect visual observations with semi-autonomous pick-and-place motion.",
       "affiliation": "Robotics System Lab · University of Michigan",
       "time": "Sep–Nov 2025",
@@ -363,14 +486,80 @@
         "Manipulation",
         "Computer Vision",
         "Kinematics"
+      ],
+      "case_study": [
+        {
+          "title": "From image detections to reachable grasps",
+          "paragraphs": [
+            "Camera intrinsics and extrinsics relate image and depth measurements to the robot frame. HSV segmentation and contour processing recover colored-block centroids, sizes, and orientations. Product-of-exponentials forward kinematics models the arm, while geometric inverse kinematics converts grasp and placement targets into joint commands. Teach-and-repeat replays recorded motion; click-to-grab combines operator selection with automated target localization and arm motion."
+          ],
+          "source_page": 2,
+          "source_label": "Report · calibration, perception, and kinematics, pages 2–5"
+        },
+        {
+          "title": "Evaluation: separate the error sources",
+          "paragraphs": [
+            "The 1.9% figure belongs to forward-kinematics validation at four AprilTag positions, not to a general pick-and-place success rate. Reporting calibration and detection errors separately makes the remaining perception-to-action gap visible."
+          ],
+          "source_page": 7,
+          "source_label": "Report · validation and discussion, pages 6–8",
+          "table": {
+            "caption": "ArmLab evaluation measurements",
+            "headers": [
+              "Measurement",
+              "Reported result",
+              "Evaluation scope"
+            ],
+            "rows": [
+              [
+                "Calibration reprojection RMSE",
+                "≈4.8 px",
+                "Image calibration"
+              ],
+              [
+                "Largest centroid-error outlier",
+                "15.6 px",
+                "Block detection"
+              ],
+              [
+                "Mean FK position error",
+                "22.6 mm (≈1.9%)",
+                "Four AprilTag targets"
+              ],
+              [
+                "FK normalized error range",
+                "1.61–2.12%",
+                "Table IV"
+              ],
+              [
+                "Teach-and-repeat",
+                "10+ cycles",
+                "Recorded joint-motion replay"
+              ]
+            ]
+          }
+        },
+        {
+          "title": "What limited manipulation accuracy",
+          "paragraphs": [
+            "Click-to-grab worked for semi-autonomous placement, but reliable stacks were often limited to two blocks. A release offset corrected the gripper pushing a block into the board; the simplified release motion still limited precision. Calibration offsets, joint backlash, and inverse-kinematics angle conventions also affected accuracy. The next improvements are explicit joint-limit checks, refined calibration, and visual or end-effector feedback during the final placement approach."
+          ],
+          "source_page": 7,
+          "source_label": "Report · click-to-grab and conclusions, pages 7–8"
+        }
       ]
     },
     {
       "slug": "mobile-robot",
       "documents": [
-        {"label": "Mobile Robot Project Report (PDF)", "file": "Mobile-Robot-Project-Report.pdf"}
+        {
+          "label": "Mobile Robot Project Report (PDF)",
+          "file": "Mobile-Robot-Project-Report.pdf"
+        }
       ],
-      "categories": ["control"],
+      "categories": [
+        "control"
+      ],
       "name": "Mobile Robot Autonomy System",
       "image": "project-mobile-robot.png",
       "cover_video": "mobile-robot-new.mp4",
@@ -389,19 +578,16 @@
       "height": 806,
       "group": "robotics",
       "paragraphs": [
-        "This project integrates perception, localization, planning and feedback control on a differential-drive mobile robot. A C++ and ROS2 environment running on a Raspberry Pi connects 2D LiDAR, an IMU and wheel encoders to support navigation with noisy sensor measurements.",
-        "Occupancy-grid mapping represents free space and obstacles from LiDAR measurements, using Bresenham’s algorithm to trace sensor rays through the grid. Monte Carlo localization maintains a set of possible robot poses and updates their likelihood as motion and sensor observations become available.",
-        "A* planning searches the map for a route to a target, while cascade PID controllers translate motion commands into wheel-level behavior. Together, these components connect a map and pose estimate with executable robot motion.",
-        "Runtime analysis examined whether particle-filter localization could run within the embedded system’s computation budget. The resume reports real-time localization at 10 Hz with up to thousands of particles, linking algorithm design with practical onboard performance."
+        "Our Team 3 MBot system connects differential-drive control, occupancy-grid mapping, Monte Carlo localization, A* planning, and frontier exploration. LiDAR and wheel encoders provide the measurements used to estimate motion and map obstacles. A rack-and-pinion forklift adds a 180 mm lifting range for later manipulation tasks."
       ],
       "research_question": "How can a resource-constrained differential-drive robot localize, plan, and navigate reliably using noisy onboard sensors?",
       "my_contribution": [
-        "Integrated 2D LiDAR, IMU, and wheel-encoder data in a C++ and ROS 2 stack running on a Raspberry Pi.",
-        "Implemented occupancy-grid mapping with Bresenham ray tracing, Monte Carlo localization, and A* path planning.",
-        "Connected the navigation stack to cascade PID controllers for executable wheel-level motion."
+        "Implemented occupancy-grid mapping with Bresenham ray tracing and particle-filter localization using LiDAR and wheel odometry.",
+        "Connected A* planning and frontier selection with feedback-controlled robot motion.",
+        "Evaluated localization computation time against the embedded system’s 10 Hz update budget."
       ],
-      "results_status": "Runtime evaluation demonstrated real-time localization at 10 Hz with up to thousands of particles on the embedded computer.",
-      "card_summary": "Built an embedded autonomy stack connecting perception, localization, planning and feedback control. The differential-drive platform combines occupancy-grid mapping, Monte Carlo Localization, A* planning and PID control using LiDAR, IMU and wheel-encoder data.",
+      "results_status": "At a 10 Hz update rate, localization took 13.77 ms with 100 particles, 53.69 ms with 500, and 90.97 ms with 1,000. Closed-loop motion was evaluated over four laps of a 1 m square. Integrating localization produced visibly more consistent maps than raw odometry and LiDAR mapping.",
+      "card_summary": "Integrated occupancy-grid SLAM, particle-filter localization, clearance-aware A*, frontier exploration, and feedforward-plus-PID motion control on an MBot. Evaluated localization at 100–1,000 particles against a 10 Hz update budget and compared mapping with and without pose correction.",
       "affiliation": "Robotics System Lab · University of Michigan",
       "time": "Oct 2025–present",
       "keywords": [
@@ -409,6 +595,59 @@
         "Planning",
         "Localization",
         "Control"
+      ],
+      "case_study": [
+        {
+          "title": "Design decisions that connect planning to hardware",
+          "paragraphs": [
+            "Motor characterization identifies feedforward gain and dead-zone compensation; PID feedback corrects residual velocity error. An Align → Translate → Fine Adjust state machine executes planned segments. Log-odds occupancy mapping uses Bresenham ray tracing, while a particle filter corrects odometric drift using LiDAR likelihoods.",
+            "A* uses a hard obstacle exclusion radius plus a soft clearance penalty. Line-of-sight pruning removes unnecessary grid waypoints, reducing repeated turns. Frontier clustering selects new mapping goals and hands them to the same planner and controller."
+          ],
+          "source_page": 1,
+          "source_label": "Report · control, mapping, and planning, pages 1–5"
+        },
+        {
+          "title": "Runtime and navigation evaluation",
+          "paragraphs": [
+            "The localization measurements below come from Table II at a 10 Hz update rate, which allows 100 ms per update. The 1,000-particle configuration fits that measured localization budget with little margin for additional work. The square-path test uses four laps of a 1 m square and approximately 0.2 m/s on straight segments, with translation stopped during turns."
+          ],
+          "source_page": 7,
+          "source_label": "Report · Table II and navigation results, pages 7–8",
+          "table": {
+            "caption": "Particle-filter computation time at a 10 Hz update rate",
+            "headers": [
+              "Particles",
+              "Elapsed time",
+              "100 ms update budget"
+            ],
+            "rows": [
+              [
+                "100",
+                "13.77 ms",
+                "Within budget"
+              ],
+              [
+                "500",
+                "53.69 ms",
+                "Within budget"
+              ],
+              [
+                "1,000",
+                "90.97 ms",
+                "Within budget"
+              ]
+            ]
+          }
+        },
+        {
+          "title": "Observed limitations and next steps",
+          "paragraphs": [
+            "Raw odometry and LiDAR mapping accumulated drift even with smoother automated motion. Particle-filter correction improved wall alignment and map consistency, although residual boundary artifacts remained. Clearance penalties prevented the tested paths from hugging obstacles, while frontier exploration continued until no admissible frontier remained.",
+            "The report leaves visual servoing for block pickup, local replanning around moving robots, and competition-level task scheduling as next steps. The forklift is a hardware foundation for those tasks rather than evidence of a fully validated autonomous sorting system."
+          ],
+          "source_page": 8,
+          "source_label": "Report · results and future work, page 8"
+        }
       ]
     },
     {
@@ -458,9 +697,14 @@
     {
       "slug": "variable-pitch",
       "documents": [
-        {"label": "Variable-Pitch Propeller Project Report (PDF)", "file": "Variable-Pitch-Propeller-Report.pdf"}
+        {
+          "label": "Variable-Pitch Propeller Project Report (PDF)",
+          "file": "Variable-Pitch-Propeller-Report.pdf"
+        }
       ],
-      "categories": ["mechatronics"],
+      "categories": [
+        "mechatronics"
+      ],
       "name": "Variable-Pitch Propeller",
       "category": "Project · Mechanical design",
       "summary": "Translating linear hydraulic motion into controllable blade pitch.",
@@ -479,10 +723,7 @@
       "width": 1268,
       "height": 1128,
       "paragraphs": [
-        "The design study explored a variable-pitch mechanism with manufacturing and assembly feasibility considered alongside mechanical performance.",
-        "Designed a hydraulic system and a Scotch-yoke mechanism in SolidWorks, and optimized critical components using structural-analysis results.",
-        "Linear-to-rotational motion was implemented through the mechanism. Design for Manufacturing and Assembly informed component and assembly choices.",
-        "Design calculations produced a safety factor above 2.5 for the evaluated critical-component load cases. The next step is to consolidate the load assumptions, material properties and physical validation plan alongside the CAD."
+        "I designed a hydraulically actuated variable-pitch marine propeller in SolidWorks, using a Scotch-yoke mechanism to convert piston translation into blade rotation. The study connects mechanism selection, hydraulic sizing, component stress calculations, material choices, and design for manufacture and assembly. The report documents a design and analysis exercise; physical testing remains the next validation stage."
       ],
       "card_summary": "Designed a variable-pitch propeller mechanism that converts linear hydraulic motion into controlled blade rotation through a Scotch-yoke mechanism. SolidWorks modeling and structural analysis informed component optimization, with manufacturing and assembly feasibility considered throughout the design study.",
       "affiliation": "Engineering Design · University of Nottingham",
@@ -491,6 +732,58 @@
         "Mechanical Design",
         "Mechanisms",
         "FEA"
+      ],
+      "case_study": [
+        {
+          "title": "Mechanism choice and packaging tradeoff",
+          "paragraphs": [
+            "The three-blade concept uses hydraulic piston motion to drive a slotted yoke and rotate the blade flanges. I compared Scotch-yoke, crank-slider, and rack-and-pinion concepts, selecting the Scotch-yoke for its direct motion conversion and simpler analysis. A modular three-part hub, accessible fasteners, retaining features, and O-ring seals support assembly and maintenance.",
+            "Packaging the piston and pitch mechanism required a 118 mm hub. The report explicitly trades the original 10-knot forward-speed target for a 9.4-knot design estimate, while retaining a 6-knot reverse target and nominal 1,300 rpm propeller speed. These are design assumptions and estimates, not measured vessel performance."
+          ],
+          "source_page": 4,
+          "source_label": "Report · mechanism, assembly, and requirements, pages 4–7"
+        },
+        {
+          "title": "Structural checks: component-specific reserve factors",
+          "paragraphs": [
+            "Hydraulic actuation and component sizing are checked using force, section stress, and material yield properties. Reserve factors are evaluated separately for each component and loading direction, including axial and hoop stress in the hydraulic cylinder."
+          ],
+          "source_page": 9,
+          "source_label": "Report · Tables 2–3, page 9",
+          "table": {
+            "caption": "Calculated reserve factors under the report’s design loads",
+            "headers": [
+              "Component / load case",
+              "Calculated reserve factor"
+            ],
+            "rows": [
+              [
+                "Sliding pin",
+                "2.41"
+              ],
+              [
+                "Piston",
+                "35.5"
+              ],
+              [
+                "Hydraulic cylinder — axial",
+                "4.75"
+              ],
+              [
+                "Hydraulic cylinder — hoop",
+                "2.38"
+              ]
+            ]
+          }
+        },
+        {
+          "title": "Validation scope and next steps",
+          "paragraphs": [
+            "The design package includes CAD, material selection, bearing-life calculations, FEA of retention features, and a CFD flow study. These analyses guide design choices, but do not establish measured pitch-control accuracy, sealing life, or propulsive efficiency. The next step is to reconcile the hydraulic and structural load cases in a prototype test plan, then measure pitch range, leakage, actuation force, and behavior under representative loads."
+          ],
+          "source_page": 17,
+          "source_label": "Report · analysis appendices, pages 17–18"
+        }
       ]
     },
     {
@@ -556,9 +849,14 @@
     {
       "slug": "centrifugal-clutch",
       "documents": [
-        {"label": "Centrifugal Clutch Critical Design Review (PDF)", "file": "Centrifugal-Clutch-CDR-Report.pdf"}
+        {
+          "label": "Centrifugal Clutch Critical Design Review (PDF)",
+          "file": "Centrifugal-Clutch-CDR-Report.pdf"
+        }
       ],
-      "categories": ["mechatronics"],
+      "categories": [
+        "mechatronics"
+      ],
       "name": "Centrifugal Clutch",
       "category": "Project · Mechanical design",
       "summary": "A speed-dependent clutch combining mechanical analysis, CAD and manufacturing design.",
@@ -589,10 +887,7 @@
       "height": 1190,
       "group": "mechanical",
       "paragraphs": [
-        "This group design-and-make project developed a centrifugal clutch to transfer rotational power from a motor to a generator once the motor reaches a chosen engagement speed. The design balances centrifugal force, spring restraint and frictional contact to connect the rotating input with the output drum.",
-        "The team design uses twin leading shoes, dowel pins, an adjustable spring arrangement and a drive plate. Nylon 12 shoes carry Permali friction linings that contact an aluminum drum when centrifugal force exceeds the spring restraint.",
-        "Design requirements included engagement around 1,200 rpm and a minimum transmitted torque of 0.5 N·m at 2,300 rpm. Calculations informed spring stiffness, shoe geometry and mass, shaft sizing, material selection and component fits.",
-        "The critical design review combined annotated CAD, mechanical calculations, manufacturing considerations and an iterative design process. Physical performance validation remained the next phase after the documented design and analysis."
+        "Our Group 22 design-and-make project developed a centrifugal clutch for a motor–generator system. Twin leading Nylon 12 shoes carry Permali friction linings inside an aluminum drum; an adjustable spring arrangement sets the engagement threshold. My documented contributions include SolidWorks modelling, mechanical calculations, general-arrangement and detail drawings, and the critical design review. The design connects speed-dependent centrifugal force with spring preload, frictional torque, shaft support, component fits, and manufacturing choices."
       ],
       "card_summary": "A team design-and-make project developing a centrifugal clutch for speed-dependent power transmission. Annotated CAD and mechanical calculations connect spring restraint, shoe geometry, frictional contact and material selection with engagement-speed and torque requirements.",
       "affiliation": "MMME2044 · Group 22 · University of Nottingham",
@@ -601,6 +896,54 @@
         "Mechanical Design",
         "Power Transmission",
         "Manufacturing"
+      ],
+      "case_study": [
+        {
+          "title": "Requirements and mechanism decisions",
+          "paragraphs": [
+            "The design targets engagement around 1,200 rpm and at least 0.5 N·m transmitted torque at 2,300 rpm. Symmetric adjustment features change spring preload while preserving balance. Shoe infill provides a way to tune mass without repeatedly changing the external contact geometry; lining thickness and bond allowance are included in the drum fit. These values are design requirements, rather than measured prototype results."
+          ],
+          "source_page": 5,
+          "source_label": "CDR · design specification and mechanism, pages 5–9",
+          "table": {
+            "caption": "Clutch design requirements",
+            "headers": [
+              "Requirement",
+              "Target"
+            ],
+            "rows": [
+              [
+                "Engagement speed",
+                "≈1,200 rpm"
+              ],
+              [
+                "Transmitted torque",
+                "≥0.5 N·m at 2,300 rpm"
+              ],
+              [
+                "Shoe / friction lining",
+                "Nylon 12 / Permali"
+              ]
+            ]
+          }
+        },
+        {
+          "title": "Analysis, manufacturing, and my role",
+          "paragraphs": [
+            "The team linked spring sizing and shoe force balance to engagement and torque calculations. Shoe-joint FEA at 2,300 rpm identified local stress around the contact and support features; undercuts and bearing-fit details addressed stress concentrations and assembly risk. Material selection and the manufacturing plan were developed alongside the CAD.",
+            "The CDR contribution table credits me (THL) with SolidWorks modelling, calculations, general-arrangement and detail drawings, report writing, and CDR-file organization. Those tasks connected the mechanism analysis with the drawings and review package used to prepare manufacture."
+          ],
+          "source_page": 29,
+          "source_label": "CDR · design analysis, pages 5–13; contribution table, page 29"
+        },
+        {
+          "title": "Prototype and remaining validation",
+          "paragraphs": [
+            "The gallery shows the manufactured prototype and earlier concepts. The CDR establishes the design rationale and calculated checks; it does not provide measured engagement-speed or torque curves. A useful next test is a controlled speed sweep measuring engagement, transmitted torque, slip, and temperature, followed by repeated-cycle checks of lining wear, balance, and spring adjustment."
+          ],
+          "source_page": 27,
+          "source_label": "CDR · manufacturing and test preparation, pages 27–28"
+        }
       ]
     },
     {
@@ -640,9 +983,14 @@
     {
       "slug": "manta-ray",
       "documents": [
-        {"label": "Manta-Ray Dissertation (PDF)", "file": "Manta-Ray-Dissertation.pdf"}
+        {
+          "label": "Manta-Ray Dissertation (PDF)",
+          "file": "Manta-Ray-Dissertation.pdf"
+        }
       ],
-      "categories": ["mechatronics"],
+      "categories": [
+        "mechatronics"
+      ],
       "name": "Bio-Inspired Manta-Ray Soft Robotics: Design, Modelling, Simulation and Control",
       "category": "Project · Mechanical design",
       "summary": "Modeling, fabrication and testing of soft pneumatic locomotion.",
@@ -684,16 +1032,15 @@
       "height": 558,
       "group": "mechanical",
       "paragraphs": [
-        "Developed a bio-inspired manta-ray locomotion system using pneumatic actuators. Implemented Piecewise Constant Curvature kinematics in MATLAB for undulation and oscillation control.",
-        "Used Abaqus finite-element analysis to investigate actuator behavior under pressures from 30 to 100 kPa. Fabricated and tested soft pneumatic actuators to validate the simulation and develop a feasible robot prototype."
+        "I designed and modelled a manta-ray-inspired soft robot, then fabricated pneumatic actuators and fin assemblies for bench validation. The dissertation compares piecewise-constant-curvature predictions, Abaqus deformation models, and physical tip-position measurements, identifying the material and fabrication uncertainties that must be addressed before closed-loop swimming experiments."
       ],
       "research_question": "How can soft pneumatic actuators reproduce manta-ray-inspired undulation and oscillation for underwater locomotion?",
       "my_contribution": [
-        "Implemented piecewise-constant-curvature kinematics in MATLAB for undulation and oscillation control.",
-        "Used Abaqus finite-element analysis to study actuator behavior from 30 to 100 kPa.",
-        "Fabricated and tested soft pneumatic actuators to compare the model with physical behavior and develop a feasible prototype."
+        "Designed a manta-ray-inspired body and pectoral fins integrating eight pneumatic actuators, including 90 mm front and 72 mm rear actuators.",
+        "Developed MATLAB piecewise-constant-curvature models and Abaqus simulations to study coordinated fin motion and pressure-driven deformation.",
+        "Fabricated soft actuators and fin assemblies, conducted bench pressure tests, and compared measured tip positions with the models."
       ],
-      "results_status": "The project produced a modeled, fabricated, and experimentally tested soft-actuator prototype for bio-inspired underwater locomotion.",
+      "results_status": "The dissertation connects analytical kinematics, finite-element simulation, and fabricated actuator tests. Agreement is strongest at small bending angles; physical tip motion differs substantially from simulation. The validated scope is actuator and fin behavior, with swimming performance, feedback control, and autonomous navigation left for further development.",
       "card_summary": "Developed a bio-inspired manta-ray locomotion system using soft pneumatic actuators. MATLAB kinematic modeling and Abaqus finite-element analysis supported actuator design, followed by fabrication and testing to connect simulation with a feasible robot prototype.",
       "affiliation": "Advanced Robotics Laboratory · University of Nottingham",
       "time": "Aug 2024–Jun 2025",
@@ -701,6 +1048,33 @@
         "Soft Robotics",
         "Kinematic Modeling",
         "FEA"
+      ],
+      "case_study": [
+        {
+          "title": "Design: coordinated soft-actuator motion",
+          "paragraphs": [
+            "The eight-actuator concept combines longer front actuators with shorter rear actuators to control pectoral-fin curvature. MATLAB piecewise-constant-curvature kinematics explores phase-dependent undulation and oscillation. Abaqus models extend the analysis to pressure loading, deformation, and interaction between the actuators and fin, informing fabrication and assembly."
+          ],
+          "source_page": 17,
+          "source_label": "Dissertation · design and modelling, pages 17–28"
+        },
+        {
+          "title": "Model comparison and physical experiments",
+          "paragraphs": [
+            "The analytical model and FEM agree closely at smaller bends, but diverge as deformation grows. At a 43° bend, the reported X and Y tip-position differences are 1.58% and 1.50%; at 79°, they increase to 6.78% and 6.70%. These percentages compare two models rather than a model with physical measurements.",
+            "Bench experiments tested a single actuator and an actuator–fin assembly under varying pressure. The fin assembly bent much more than predicted, reaching the test-area wall at approximately 10 kPa. This exposes a substantial simulation-to-hardware mismatch and limits the available experimental trajectory data."
+          ],
+          "source_page": 42,
+          "source_label": "Dissertation · experiments and comparisons, pages 42–52"
+        },
+        {
+          "title": "What I learned and what comes next",
+          "paragraphs": [
+            "Geometry alone was insufficient to predict the fabricated robot's deformation. Material properties, sealing, fabrication consistency, and the test fixture all affected the comparison. The next iteration needs material characterization, a fixture with adequate bending clearance, and more repeatable tip-position measurements before adding closed-loop pressure control or evaluating underwater thrust and swimming efficiency."
+          ],
+          "source_page": 51,
+          "source_label": "Dissertation · discussion and future work, pages 51–53"
+        }
       ]
     },
     {
