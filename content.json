@@ -159,12 +159,15 @@
     },
     {
       "slug": "safe-visual-navigation",
+      "documents": [
+        {"label": "Final Presentation — AE740 Team 2 (PDF)", "file": "AE740-Team2-FinalPresentation.pdf"}
+      ],
       "categories": ["perception"],
       "name": "Safe Visual Navigation for Multi-Robot Search & Rescue",
       "image": "project-safe-visual-navigation-pipeline.png",
-      "cover_video": "safe-visual-navigation-v2.mp4",
+      "cover_video": "safe-visual-navigation-transport.mp4",
       "cover_fit": "contain",
-      "video_poster": "project-safe-visual-navigation-poster-v2.jpg",
+      "video_poster": "project-safe-visual-navigation-transport.jpg",
       "category": "Project · Multi-robot aerial autonomy",
       "summary": "Work in progress on visual navigation and cooperative payload transport for multi-robot search-and-rescue applications.",
       "card_summary": "Developing a four-UAV cooperative transport pipeline that connects visual obstacle perception, payload trajectory planning, coupled UAV–cable–payload dynamics, and state estimation. Ongoing work investigates MPC planning and CBF safety constraints for the vehicles, payload, and cables.",
