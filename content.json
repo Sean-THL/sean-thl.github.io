@@ -296,11 +296,13 @@
     },
     {
       "slug": "gaussian-aerial",
-      "categories": ["perception"],
+      "categories": [
+        "perception"
+      ],
       "name": "Toward Safe Sim-to-Real Visual Control Using a 3DGS Aerial Simulator",
       "image": "project-gaussian-aerial-sim2real.png",
       "category": "Research · Sim-to-real",
-      "summary": "Building a photorealistic simulation pipeline for visual policies and aerial robot deployment.",
+      "summary": "From a reconstructed flight lab to learned RGB-based control, evaluated in closed-loop simulation.",
       "tags": [
         "3DGS",
         "Visual policies",
@@ -310,9 +312,23 @@
       "caption": "Research concept: 3DGS aerial simulation and a physical platform connected by planned sim-to-real transfer. Research in progress.",
       "gallery": [
         {
+          "title": "Scene Reconstruction Evaluation",
+          "image": "project-3dgs-scene-evaluation.png",
+          "alt": "Held-out RGB evaluation with PSNR 30.18 dB, SSIM 0.911, LPIPS 0.375, and depth evaluation with median absolute error 0.369 m and RMSE 0.929 m.",
+          "caption": "Source: research presentation, slide 9. RGB metrics use 37 held-out views; depth metrics use 25 evaluated views. The pictured RGB/render pair illustrates nearby viewpoints.",
+          "wide": true
+        },
+        {
+          "title": "Closed-Loop Validation",
+          "image": "project-3dgs-policy-validation.png",
+          "alt": "Validation completion across five policies: V1 0/4, V2 0/100, V3 100/100, V4 100/100, V5 RGB-plus-reference 90/100.",
+          "caption": "Source: research presentation, slide 19. Completion is measured in simulation under tracking-error and speed guards; policy variants differ in inputs and training data.",
+          "wide": true
+        },
+        {
           "image": "project-gaussian-aerial.png",
           "alt": "Original aerial-simulator project outline and related work.",
-          "caption": "Project outline and related work for visual simulation, policy training, and safety-filter integration."
+          "caption": "Earlier project outline and related work. The newer presentation documents reconstruction, policy training, and closed-loop simulation results."
         },
         {
           "image": "project-gaussian-aerial-lab.jpg",
@@ -324,20 +340,137 @@
       "width": 1672,
       "height": 941,
       "group": "robotics",
-      "research_question": "Can a photorealistic 3D Gaussian Splatting environment provide useful visual observations for training aerial-robot policies and evaluating their path to hardware?",
+      "research_question": "Can a photorealistic 3DGS flight simulator train an aerial policy that tracks commanded routes using RGB history and a reference trajectory, without measured state or IMU input?",
       "my_contribution": [
-        "Developing the simulator and its reconstruction-to-control pipeline.",
-        "Connecting 3DGS scene appearance with collision geometry, synchronized robot and camera poses, and aerial-robot dynamics.",
-        "Preparing interfaces for visual-policy training, safety filtering, and hardware deployment."
+        "Built the flight-lab reconstruction and simulation pipeline from recorded imagery and poses, using COLMAP and per-scene 3DGUT optimization.",
+        "Implemented synchronized NMPC expert collection: render and label from the same current state, log the pair, then apply the action and advance the simulator.",
+        "Collected 1,000 expert episodes and trained behavior-cloning and DAgger variants, including an RGB-plus-reference policy without measured state or IMU input.",
+        "Evaluated held-out rendering, sensor-depth agreement, and closed-loop simulation completion across policy variants."
       ],
-      "results_status": "The current milestone is an integrated reconstruction and simulation pipeline. Next steps are visual-policy training, deployment evaluation, and sim-to-real testing on aerial hardware.",
-      "card_summary": "Developing a photorealistic aerial simulation pipeline using 3D Gaussian Splatting to reconstruct the laboratory environment. The project connects scene appearance with collision geometry and camera rendering, with visual-policy training and future sim-to-real deployment as development goals.",
+      "results_status": "The project now includes scene reconstruction, expert-data collection, learned policies, and closed-loop validation. The final RGB-plus-reference policy completed 90/100 validation flights under 0.30 m tracking-error and 1.5 m/s speed guards. Hardware sim-to-real evaluation, geometric-fidelity improvements, and safety-filter integration are the next stages.",
+      "card_summary": "Built a 3DGUT flight-lab scene, collected 1,000 synchronized NMPC expert episodes, and trained visual control policies with behavior cloning and DAgger. The RGB-plus-reference policy completed 90 of 100 validation flights in simulation; hardware transfer and safety-filter integration remain next steps.",
       "affiliation": "DASC Lab · University of Michigan",
       "time": "Sep 2026–present",
       "keywords": [
         "3D Gaussian Splatting",
         "Visual Simulation",
         "Sim-to-Real"
+      ],
+      "documents": [
+        {
+          "label": "ROB 590 Research Presentation (PDF; 3DGS on slides 1–24)",
+          "file": "3DGS-Aerial-Sim2Real-Research-Presentation.pdf"
+        }
+      ],
+      "paragraphs": [
+        "I built a reconstruction-to-control pipeline for aerial visual learning: fit a 3DGUT scene of the flight lab, synchronize rendered observations with NMPC expert actions, train compact policies, and test them in closed loop. The study distinguishes visual rendering quality, geometric fidelity, and control performance, with physical transfer planned as a separate evaluation."
+      ],
+      "case_study": [
+        {
+          "title": "Reconstruction: appearance and geometry need separate checks",
+          "paragraphs": [
+            "The flight-lab scene uses 296 registered RGB frames at 1280 × 720 and 500,000 Gaussians, with COLMAP camera estimation and per-scene 3DGUT optimization. A feed-forward AnySplat reconstruction provides a comparison route; the optimized 3DGUT scene is used for policy training.",
+            "Held-out RGB quality is encouraging, but depth errors remain substantial. Improving rendered appearance alone does not resolve geometric mismatch; depth consistency remains an explicit development target before relying on the reconstructed scene for physical deployment."
+          ],
+          "source_page": 9,
+          "source_label": "Research presentation · reconstruction and evaluation, slides 4–9",
+          "table": {
+            "caption": "Flight-lab reconstruction evaluation",
+            "headers": [
+              "Evaluation",
+              "Metric",
+              "Result"
+            ],
+            "rows": [
+              [
+                "37 held-out RGB views",
+                "PSNR ↑",
+                "30.18 dB"
+              ],
+              [
+                "37 held-out RGB views",
+                "SSIM ↑",
+                "0.911"
+              ],
+              [
+                "37 held-out RGB views",
+                "LPIPS ↓",
+                "0.375"
+              ],
+              [
+                "25 depth views",
+                "Median absolute depth error ↓",
+                "0.369 m"
+              ],
+              [
+                "25 depth views",
+                "Depth RMSE ↓",
+                "0.929 m"
+              ]
+            ]
+          }
+        },
+        {
+          "title": "Training data: synchronization and distribution shift",
+          "paragraphs": [
+            "Expert collection pairs each camera observation with an NMPC command computed from the same current state. Logging occurs before the command moves the drone; the simulator then advances 50 ms. The 1,000-episode collection is split into 800 training, 100 validation, and 100 reserved test episodes. Routes, initial states, vehicle parameters, and RGB observations are randomized.",
+            "Behavior cloning initially learns from 570,061 expert examples. DAgger adds 570,061 expert labels at student-visited states, bringing the training set to 1,140,122 examples. The final policy combines three 160 × 90 RGB frames with four commanded-reference samples over the next second, then predicts thrust and three body rates at 20 Hz. It receives no measured state or IMU."
+          ],
+          "source_page": 10,
+          "source_label": "Research presentation · data and training, slides 10–18"
+        },
+        {
+          "title": "Closed-loop validation: input choice matters",
+          "paragraphs": [
+            "Completion uses tracking-error and speed guards of 0.30 m and 1.5 m/s. Each evaluated rollout is controlled by its student policy. V1 has only four validation flights; V2–V5 have 100 each. These development variants change both observations and training conditions, so they are not a controlled estimate of DAgger's effect alone.",
+            "The RGB-plus-reference V5 policy completes 90/100 validation flights, closing much of the gap to the state-informed variants. These are validation results; the reserved test split and hardware flights require separate evaluation."
+          ],
+          "source_page": 19,
+          "source_label": "Research presentation · policy configurations and results, slides 16–20",
+          "table": {
+            "caption": "Simulation validation completion by policy variant",
+            "headers": [
+              "Variant",
+              "Inputs / training",
+              "Completed flights"
+            ],
+            "rows": [
+              [
+                "V1 — small BC",
+                "RGB + true position history + reference; small data",
+                "0 / 4"
+              ],
+              [
+                "V2 — scaled BC",
+                "RGB + true position history + reference; scaled data",
+                "0 / 100"
+              ],
+              [
+                "V3 — full-state BC",
+                "RGB + privileged state + reference",
+                "100 / 100"
+              ],
+              [
+                "V4 — DAgger",
+                "RGB + true position history + reference; augmented labels",
+                "100 / 100"
+              ],
+              [
+                "V5 — RGB + reference",
+                "RGB + commanded reference only; augmented labels",
+                "90 / 100"
+              ]
+            ]
+          }
+        },
+        {
+          "title": "Next: geometric fidelity and physical transfer",
+          "paragraphs": [
+            "Current evidence comes from reconstructed-scene simulation. The next steps are to diagnose failed validation flights, improve geometric fidelity, and evaluate the RGB policy on aerial hardware. The roadmap also includes Isaac Sim/PhysX integration and a safety filter connected to the lab's PLCBF work. Those extensions remain research goals rather than completed deployment results."
+          ],
+          "source_page": 24,
+          "source_label": "Research presentation · next experiments, slide 24"
+        }
       ]
     },
     {
@@ -1359,16 +1492,18 @@
     },
     {
       "slug": "uncertainty-aware-dino-wm",
-      "categories": ["control"],
+      "categories": [
+        "control"
+      ],
       "name": "Uncertainty-Aware Visual Planning with DINO World Models",
-      "image": "project-uncertainty-dino-wm.png",
-      "alt": "Architecture for uncertainty-aware visual planning with ensemble DINO world models and risk-aware MPPI.",
-      "caption": "Proposed offline world-model training and online risk-aware visual-planning pipeline.",
+      "image": "project-dino-wm-evaluated-pipeline.png",
+      "alt": "Visual MPC pipeline from current and goal RGB through frozen DINOv2, candidate latent rollouts, risk scoring, MPPI refinement, and receding-horizon execution.",
+      "caption": "Implemented visual MPC workflow from the final report. Quantitative experiments use the Wall benchmark; the Wall and Push-T insets are schematic.",
       "width": 1672,
       "height": 941,
-      "summary": "Work in progress: uncertainty-aware visual planning with ensemble latent world models and risk-aware MPPI.",
+      "summary": "Evaluating contact-risk prediction and ensemble disagreement for safer visual model-predictive control.",
       "group": "robotics",
-      "category": "Research · Work in progress",
+      "category": "Research · Visual planning",
       "tags": [
         "DINOv2",
         "World models",
@@ -1377,17 +1512,118 @@
       ],
       "fit": "contain",
       "paragraphs": [
-        "This work-in-progress project investigates uncertainty-aware visual planning for aerial robots using an ensemble of latent world models and risk-aware Model Predictive Path Integral control.",
-        "The proposed offline pipeline uses RGB observations and actions, a frozen DINOv2 encoder, and an ensemble of vision-transformer world models trained to predict the next latent observation.",
-        "During online planning, candidate action sequences are rolled out through the ensemble. Model disagreement provides an uncertainty estimate, while the risk-aware MPPI objective considers both goal error and predicted uncertainty when selecting an action.",
-        "The current milestone is the proposed architecture and offline-to-online implementation plan. Next steps are ensemble training, closed-loop evaluation and collision-rate comparison against risk-neutral MPPI."
+        "I investigated two risk signals for visual MPC: a supervised contact predictor attached to a frozen DINO-WM model, and disagreement among three independently trained ViT dynamics models. The experiments distinguish contact frequency, time spent in contact, and goal completion rather than treating fewer collision events as sufficient evidence of safer behavior."
       ],
-      "card_summary": "Work in progress on an uncertainty-aware visual-planning pipeline that combines frozen DINOv2 features, ensemble latent world models, and risk-aware MPPI for aerial-robot navigation.",
-      "affiliation": "University of Michigan · Work in progress",
+      "card_summary": "Implemented and evaluated risk-aware visual MPC with frozen DINOv2 features. On the Wall benchmark, learned contact-risk scoring reduced collision events from 723 to 299 over 150 runs; a separate three-model study exposed the tradeoff between disagreement penalties, contact duration, and goal completion.",
+      "affiliation": "University of Michigan · ROB 599 · 3D Perception",
       "keywords": [
         "World Models",
         "Risk-Aware Planning",
         "Visual Control"
+      ],
+      "documents": [
+        {
+          "label": "ROB 599 Final Report (PDF)",
+          "file": "Uncertainty-Aware-DINO-WM-Final-Report.pdf"
+        }
+      ],
+      "cover_image": "project-uncertainty-dino-wm.png",
+      "cover_alt": "Initial concept illustration for ensemble world models and risk-aware visual planning.",
+      "research_question": "Can learned contact scores or disagreement between visual world models reduce unsafe interactions without sacrificing goal completion?",
+      "my_contribution": [
+        "Reproduced DINO-WM visual planning and compared CEM with MPPI under matched Wall queries and fixed visual features and dynamics.",
+        "Added a supervised contact-risk score while holding the pretrained dynamics model fixed. Simulator contacts supply offline labels; planning uses the learned predictor to score imagined actions.",
+        "Trained three independently initialized ViT dynamics models over a shared frozen DINOv2 encoder and separated ensemble averaging from an explicit disagreement penalty.",
+        "Evaluated goal success, pre-goal collision events, and low-level contact steps, including paired comparisons and development-query penalty sweeps."
+      ],
+      "results_status": "The final report contains completed Wall benchmark experiments. Learned contact-risk scoring improved both success and contact outcomes in its paired study. Penalizing ensemble disagreement reduced collision events but increased contact steps and reduced success in a separate study. Ongoing work focuses on penalty calibration, compute-matched comparisons, and new layouts.",
+      "case_study": [
+        {
+          "title": "Method: score imagined actions, execute, and replan",
+          "paragraphs": [
+            "Frozen DINOv2 encodes the current and goal images into visual patch features. MPPI samples candidate action sequences, predicts their latent outcomes, and scores terminal visual goal error plus an optional risk penalty. The controller executes one macro-action—five low-level actions—and replans from fresh RGB and proprioception.",
+            "The contact predictor estimates whether a macro-action will contain any simulator contact. The ensemble alternative measures variance across predicted visual features, normalized by the 95th percentile on calibration data. Keeping the ensemble fixed while changing the penalty weight separates the effect of disagreement penalization from prediction averaging."
+          ],
+          "source_page": 2,
+          "source_label": "Final report · method, pages 1–3"
+        },
+        {
+          "title": "Contact-risk experiment: fewer events and more completed goals",
+          "paragraphs": [
+            "This paired comparison uses 50 distinct Wall queries with three optimizer seeds per query: 150 executions per condition. The dynamics checkpoint stays fixed. Collision events are counted before the first successful goal reach; contact steps measure low-level steps spent in contact. The learned penalty reduces events by 58.6%, with successes increasing from 139 to 147."
+          ],
+          "source_page": 3,
+          "source_label": "Final report · Table II, page 3",
+          "table": {
+            "caption": "Learned contact-risk penalty — same frozen dynamics model",
+            "headers": [
+              "Condition",
+              "Goal successes",
+              "Collision events",
+              "Contact steps"
+            ],
+            "rows": [
+              [
+                "Zero penalty",
+                "139 / 150",
+                "723",
+                "1,307"
+              ],
+              [
+                "Learned contact risk",
+                "147 / 150",
+                "299",
+                "460"
+              ]
+            ]
+          }
+        },
+        {
+          "title": "Ensemble study: disagreement exposes a real tradeoff",
+          "paragraphs": [
+            "A separate experiment evaluates three independent ViTs on 50 paired Wall queries, using 128 candidate sequences, six refinements, and a five-update planning horizon. The single-model row is an exploratory ablation using the member selected by offline prediction error. All rows below belong to this study; their event counts should not be compared directly with the separate 150-run contact-risk experiment.",
+            "With the same three models, a disagreement weight of 0.03 reduces events by 39.4%, but contact steps increase and success drops by ten percentage points. It misses the study's acceptance criterion of losing no more than two successes per 50 queries. Lower event counts alone therefore do not establish a better controller."
+          ],
+          "source_page": 3,
+          "source_label": "Final report · Table III and paired analysis, page 3",
+          "table": {
+            "caption": "ViT ensemble and disagreement penalty — 50 paired queries",
+            "headers": [
+              "Model / penalty",
+              "Goal successes",
+              "Collision events",
+              "Contact steps"
+            ],
+            "rows": [
+              [
+                "Single ViT, λ = 0",
+                "46 / 50",
+                "295",
+                "569"
+              ],
+              [
+                "Three-ViT mean, λ = 0",
+                "49 / 50",
+                "165",
+                "277"
+              ],
+              [
+                "Three-ViT mean, λ = 0.03",
+                "44 / 50",
+                "100",
+                "344"
+              ]
+            ]
+          }
+        },
+        {
+          "title": "Limits and next experiments",
+          "paragraphs": [
+            "The three-model planner uses more model computation even when the candidate budget matches the single-model condition. The single-model ablation is exploratory, and the weight sweep uses only five development queries. Next steps are compute-matched comparisons, evaluation on new Wall layouts, and tuning the penalty–ensemble-size relationship while reporting success, event counts, and contact duration together."
+          ],
+          "source_page": 4,
+          "source_label": "Final report · limitations, page 4"
+        }
       ]
     },
     {
@@ -1555,7 +1791,7 @@
       "project": "gaussian-aerial",
       "image": "project-gaussian-aerial-sim2real.png",
       "alt": "Concept illustration of 3DGS aerial simulation and planned sim-to-real transfer to a physical drone platform.",
-      "summary": "Developing a photorealistic aerial simulation pipeline that connects 3D Gaussian Splatting scene reconstruction, visual simulation, and future sim-to-real deployment."
+      "summary": "Reconstructed a flight-lab scene and trained RGB-based aerial control using NMPC demonstrations and DAgger. The RGB-plus-reference policy completed 90/100 validation flights in simulation; physical sim-to-real evaluation is the next stage."
     },
     {
       "title": "GNN-Based r-Robustness for Multi-Robot Aerial Systems",
