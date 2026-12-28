@@ -1,0 +1,413 @@
+{
+  "note": "Phase 1 proposal only; existing content.json and URLs are unchanged. Multiple categories are allowed.",
+  "current_project_count": 23,
+  "proposed_project_count_with_orbits_001": 24,
+  "featured_order": [
+    "seamlis",
+    "gaussian-aerial",
+    "safe-visual-navigation",
+    "uncertainty-aware-dino-wm",
+    "gnn-robustness",
+    "orbits-001"
+  ],
+  "category_labels": {
+    "planning-control": "Planning and Control",
+    "perception-learning": "Perception and Robot Learning",
+    "multi-robot": "Multi-Robot Systems",
+    "mechanical-design": "Mechanical Design",
+    "bio-inspired": "Bio-Inspired Robotics",
+    "independent": "Independent Projects"
+  },
+  "projects": [
+    {
+      "slug": "pixels-to-3d",
+      "title": "From Pixels to 3D: Gaussian Splatting & VGGT for Robot Perception",
+      "preserved_url": "/projects/pixels-to-3d/",
+      "current_categories": [
+        "perception"
+      ],
+      "proposed_categories": [
+        "perception-learning"
+      ],
+      "documents": [],
+      "cover": "project-pixels-to-3d-cover-v2.jpg",
+      "featured": false
+    },
+    {
+      "slug": "safe-visual-navigation",
+      "title": "Safe Visual Navigation for Multi-Robot Search & Rescue",
+      "preserved_url": "/projects/safe-visual-navigation/",
+      "current_categories": [
+        "perception"
+      ],
+      "proposed_categories": [
+        "planning-control",
+        "multi-robot",
+        "perception-learning"
+      ],
+      "documents": [
+        {
+          "label": "Final Presentation — AE740 Team 2 (PDF)",
+          "file": "AE740-Team2-FinalPresentation.pdf"
+        }
+      ],
+      "cover": "safe-visual-navigation-transport.mp4",
+      "featured": true
+    },
+    {
+      "slug": "seamlis",
+      "title": "SEAMLiS",
+      "preserved_url": "/projects/seamlis/",
+      "current_categories": [
+        "control"
+      ],
+      "proposed_categories": [
+        "planning-control",
+        "multi-robot"
+      ],
+      "documents": [],
+      "cover": "project-seamlis-combined.png",
+      "featured": true
+    },
+    {
+      "slug": "gaussian-aerial",
+      "title": "Toward Safe Sim-to-Real Visual Control Using a 3DGS Aerial Simulator",
+      "preserved_url": "/projects/gaussian-aerial/",
+      "current_categories": [
+        "perception"
+      ],
+      "proposed_categories": [
+        "perception-learning",
+        "planning-control"
+      ],
+      "documents": [
+        {
+          "label": "ROB 590 Research Presentation (PDF; 3DGS on slides 1–24)",
+          "file": "3DGS-Aerial-Sim2Real-Research-Presentation.pdf"
+        }
+      ],
+      "cover": "project-gaussian-aerial-sim2real.png",
+      "featured": true
+    },
+    {
+      "slug": "teg-slam",
+      "title": "TEG-SLAM",
+      "preserved_url": "/projects/teg-slam/",
+      "current_categories": [
+        "perception"
+      ],
+      "proposed_categories": [
+        "perception-learning"
+      ],
+      "documents": [
+        {
+          "label": "Project report (PDF)",
+          "file": "TEG-SLAM-Project-Report.pdf"
+        }
+      ],
+      "cover": "project-teg-slam-pipeline.png",
+      "featured": false
+    },
+    {
+      "slug": "robot-arm",
+      "title": "5-DoF Robotics Arm Perception and Control",
+      "preserved_url": "/projects/robot-arm/",
+      "current_categories": [
+        "perception"
+      ],
+      "proposed_categories": [
+        "perception-learning",
+        "planning-control"
+      ],
+      "documents": [
+        {
+          "label": "5-DoF Robotics Arm Project Report (PDF)",
+          "file": "5-DoF-Robotics-Arm-Report.pdf"
+        }
+      ],
+      "cover": "robot-arm.mp4",
+      "featured": false
+    },
+    {
+      "slug": "mobile-robot",
+      "title": "Mobile Robot Autonomy System",
+      "preserved_url": "/projects/mobile-robot/",
+      "current_categories": [
+        "control"
+      ],
+      "proposed_categories": [
+        "planning-control",
+        "perception-learning"
+      ],
+      "documents": [
+        {
+          "label": "Mobile Robot Project Report (PDF)",
+          "file": "Mobile-Robot-Project-Report.pdf"
+        }
+      ],
+      "cover": "mobile-robot-new.mp4",
+      "featured": false
+    },
+    {
+      "slug": "micro-soft-robotics",
+      "title": "Microscale Bio-Inspired Soft Aerial Robotics",
+      "preserved_url": "/projects/micro-soft-robotics/",
+      "current_categories": [
+        "control"
+      ],
+      "proposed_categories": [
+        "bio-inspired",
+        "mechanical-design"
+      ],
+      "documents": [],
+      "cover": "project-micro-soft-robotics-reference.jpeg",
+      "featured": false
+    },
+    {
+      "slug": "variable-pitch",
+      "title": "Variable-Pitch Propeller",
+      "preserved_url": "/projects/variable-pitch/",
+      "current_categories": [
+        "mechatronics"
+      ],
+      "proposed_categories": [
+        "mechanical-design"
+      ],
+      "documents": [
+        {
+          "label": "Variable-Pitch Propeller Project Report (PDF)",
+          "file": "Variable-Pitch-Propeller-Report.pdf"
+        }
+      ],
+      "cover": "project-variable-pitch-large.png",
+      "featured": false
+    },
+    {
+      "slug": "formula-student",
+      "title": "Sidepod Aerodynamics Design",
+      "preserved_url": "/projects/formula-student/",
+      "current_categories": [
+        "mechatronics"
+      ],
+      "proposed_categories": [
+        "mechanical-design"
+      ],
+      "documents": [],
+      "cover": "project-formula-student-cad-cover.png",
+      "featured": false
+    },
+    {
+      "slug": "centrifugal-clutch",
+      "title": "Centrifugal Clutch",
+      "preserved_url": "/projects/centrifugal-clutch/",
+      "current_categories": [
+        "mechatronics"
+      ],
+      "proposed_categories": [
+        "mechanical-design"
+      ],
+      "documents": [
+        {
+          "label": "Centrifugal Clutch Critical Design Review (PDF)",
+          "file": "Centrifugal-Clutch-CDR-Report.pdf"
+        }
+      ],
+      "cover": "project-centrifugal-clutch-cover.png",
+      "featured": false
+    },
+    {
+      "slug": "opad",
+      "title": "OPAD · Assistive Design — Nordic Walking Sticks",
+      "preserved_url": "/projects/opad/",
+      "current_categories": [
+        "mechatronics"
+      ],
+      "proposed_categories": [
+        "mechanical-design"
+      ],
+      "documents": [],
+      "cover": "project-opad-square.png",
+      "featured": false
+    },
+    {
+      "slug": "manta-ray",
+      "title": "Bio-Inspired Manta-Ray Soft Robotics: Design, Modelling, Simulation and Control",
+      "preserved_url": "/projects/manta-ray/",
+      "current_categories": [
+        "mechatronics"
+      ],
+      "proposed_categories": [
+        "bio-inspired",
+        "mechanical-design"
+      ],
+      "documents": [
+        {
+          "label": "Manta-Ray Dissertation (PDF)",
+          "file": "Manta-Ray-Dissertation.pdf"
+        }
+      ],
+      "cover": "project-manta-ray-design.png",
+      "featured": false
+    },
+    {
+      "slug": "bladeless-drone",
+      "title": "Bladeless Drone System Development",
+      "preserved_url": "/projects/bladeless-drone/",
+      "current_categories": [
+        "mechatronics"
+      ],
+      "proposed_categories": [
+        "mechanical-design"
+      ],
+      "documents": [],
+      "cover": "project-bladeless-drone-cover.png",
+      "featured": false
+    },
+    {
+      "slug": "gnn-robustness",
+      "title": "GNN-Based r-Robustness for Multi-Robot Aerial Systems",
+      "preserved_url": "/projects/gnn-robustness/",
+      "current_categories": [
+        "control"
+      ],
+      "proposed_categories": [
+        "multi-robot",
+        "planning-control"
+      ],
+      "documents": [],
+      "cover": "project-gnn-robustness-navigation.png",
+      "featured": true
+    },
+    {
+      "slug": "haptic-sensors",
+      "title": "Tactile Sensors & Walking Robot Control",
+      "preserved_url": "/projects/haptic-sensors/",
+      "current_categories": [
+        "mechatronics"
+      ],
+      "proposed_categories": [
+        "mechanical-design",
+        "planning-control"
+      ],
+      "documents": [],
+      "cover": "project-haptic-sensor-camera.jpg",
+      "featured": false
+    },
+    {
+      "slug": "robomaster",
+      "title": "RoboMaster Infantry Robot",
+      "preserved_url": "/projects/robomaster/",
+      "current_categories": [
+        "mechatronics"
+      ],
+      "proposed_categories": [
+        "mechanical-design"
+      ],
+      "documents": [],
+      "cover": "project-robomaster-cover.png",
+      "featured": false
+    },
+    {
+      "slug": "sam-microrobotics",
+      "title": "Magnetic Microrobot Swarm Control",
+      "preserved_url": "/projects/sam-microrobotics/",
+      "current_categories": [
+        "control"
+      ],
+      "proposed_categories": [
+        "multi-robot",
+        "planning-control"
+      ],
+      "documents": [],
+      "cover": "microrobot-swarm.mp4",
+      "featured": false
+    },
+    {
+      "slug": "uav-team",
+      "title": "UAV Aircraft Dynamics & Simulation",
+      "preserved_url": "/projects/uav-team/",
+      "current_categories": [
+        "control"
+      ],
+      "proposed_categories": [
+        "planning-control"
+      ],
+      "documents": [],
+      "cover": "project-uav-dynamics-cover.png",
+      "featured": false
+    },
+    {
+      "slug": "yolov12-aerial-detection",
+      "title": "YOLOv8-Based Aerial Traffic Object Detection",
+      "preserved_url": "/projects/yolov12-aerial-detection/",
+      "current_categories": [
+        "perception"
+      ],
+      "proposed_categories": [
+        "perception-learning"
+      ],
+      "documents": [],
+      "cover": "yolov12-detection.mp4",
+      "featured": false
+    },
+    {
+      "slug": "se3-lissajous-control",
+      "title": "SE(3) Geometric Control for Lissajous Trajectory Tracking",
+      "preserved_url": "/projects/se3-lissajous-control/",
+      "current_categories": [
+        "control"
+      ],
+      "proposed_categories": [
+        "planning-control"
+      ],
+      "documents": [],
+      "cover": "project-se3-lissajous.png",
+      "featured": false
+    },
+    {
+      "slug": "uncertainty-aware-dino-wm",
+      "title": "Uncertainty-Aware Visual Planning with DINO World Models",
+      "preserved_url": "/projects/uncertainty-aware-dino-wm/",
+      "current_categories": [
+        "control"
+      ],
+      "proposed_categories": [
+        "perception-learning",
+        "planning-control"
+      ],
+      "documents": [
+        {
+          "label": "ROB 599 Final Report (PDF)",
+          "file": "Uncertainty-Aware-DINO-WM-Final-Report.pdf"
+        }
+      ],
+      "cover": "project-uncertainty-dino-wm.png",
+      "featured": true
+    },
+    {
+      "slug": "crazyflie-mpc",
+      "title": "Crazyflie Model Predictive Control for Trajectory Tracking",
+      "preserved_url": "/projects/crazyflie-mpc/",
+      "current_categories": [
+        "control"
+      ],
+      "proposed_categories": [
+        "planning-control"
+      ],
+      "documents": [],
+      "cover": "crazyflie-mpc.mp4",
+      "featured": false
+    }
+  ],
+  "proposed_new_project": {
+    "slug": "orbits-001",
+    "title": "ORBITS 001 — Urban Airspace Intelligence",
+    "url": "/projects/orbits-001/",
+    "categories": [
+      "independent",
+      "planning-control"
+    ],
+    "status": "Independent project · In development",
+    "evidence": "User brief only. No completed implementation, benchmark, hardware demonstration, or publication supplied."
+  }
+}

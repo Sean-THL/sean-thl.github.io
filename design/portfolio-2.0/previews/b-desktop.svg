@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="1120" height="2530" viewBox="0 0 1120 2530" role="img"><title>Portfolio 2.0 layout proposal — not a production page</title><rect width="1120" height="2530" fill="#ffffff"/>
+<rect x="0" y="0" width="1120" height="456" rx="0" fill="#101d2c"/>
+<text x="55" y="44" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#fff">SEAN LIN</text>
+<text x="475" y="44" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#c3d4e5">Work    Research    Experience    ORBITS    About Me    CV</text>
+<path d="M55 69h1010" stroke="#33485c"/>
+<text x="55" y="120" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#c3d4e5">ROBOTICS / AUTONOMOUS SYSTEMS</text>
+<text x="55" y="187" font-family="Arial, Helvetica, sans-serif" font-size="49" font-weight="700" fill="#fff">Safe autonomy.</text>
+<text x="55" y="246" font-family="Arial, Helvetica, sans-serif" font-size="39" font-weight="700" fill="#fff">Built through engineering.</text>
+<text x="55" y="293.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#c3d4e5">Sean Lin · University of Michigan.</text>
+<text x="55" y="319.1" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#c3d4e5">Previously Product Design Engineering at</text>
+<text x="55" y="345.2" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#c3d4e5">Apple.</text>
+<text x="55" y="393" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="600" fill="#fff">CV     GitHub     LinkedIn     Contact</text>
+<rect x="650" y="111" width="415" height="291" rx="0" fill="#203347" stroke="#3d5267"/>
+<path d="M668 129L1047 384M1047 129L668 384" stroke="#3d5267" stroke-width="1"/>
+<rect x="662" y="237.5" width="391" height="38" rx="0" fill="#203347"/>
+<text x="675" y="261.5" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#b7c7d8">Existing flight-lab photograph</text>
+<text x="55" y="517" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700" fill="#14263d">Selected systems</text>
+<text x="918" y="515" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#27384c">All projects</text>
+<rect x="55" y="550" width="438" height="177" rx="0" fill="#edf1f4" stroke="#d5dee6"/>
+<path d="M73 568L475 709M475 568L73 709" stroke="#d5dee6" stroke-width="1"/>
+<rect x="67" y="619.5" width="414" height="38" rx="0" fill="#edf1f4"/>
+<text x="80" y="643.5" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#65768a">Existing comparison figure</text>
+<text x="532" y="579" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#14263d">SEAMLiS</text>
+<text x="532" y="613.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#526176">Visibility-aware multi-robot exploration</text>
+<text x="532" y="675" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#526176">Crazyflie hardware + simulation</text>
+<text x="532" y="711" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#27384c">Case study  ·  Role / architecture / evaluation</text>
+<path d="M55 748h1010" stroke="#d8e0e7"/>
+<rect x="55" y="768" width="438" height="177" rx="0" fill="#edf1f4" stroke="#d5dee6"/>
+<path d="M73 786L475 927M475 786L73 927" stroke="#d5dee6" stroke-width="1"/>
+<rect x="67" y="837.5" width="414" height="38" rx="0" fill="#edf1f4"/>
+<text x="80" y="861.5" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#65768a">Existing scene / validation figure</text>
+<text x="532" y="797" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#14263d">3DGS Visual Autonomy</text>
+<text x="532" y="831.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#526176">Learning aerial control from reconstructed</text>
+<text x="532" y="857.1" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#526176">scenes</text>
+<text x="532" y="893" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#526176">90/100 validation flights · simulation</text>
+<text x="532" y="929" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#27384c">Case study  ·  Role / architecture / evaluation</text>
+<path d="M55 966h1010" stroke="#d8e0e7"/>
+<rect x="55" y="986" width="438" height="177" rx="0" fill="#edf1f4" stroke="#d5dee6"/>
+<path d="M73 1004L475 1145M475 1004L73 1145" stroke="#d5dee6" stroke-width="1"/>
+<rect x="67" y="1055.5" width="414" height="38" rx="0" fill="#edf1f4"/>
+<text x="80" y="1079.5" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#65768a">Existing transport video poster</text>
+<text x="532" y="1015" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#14263d">Cooperative Aerial Transport</text>
+<text x="532" y="1049.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#526176">Four UAVs, one cable-suspended payload</text>
+<text x="532" y="1111" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#526176">≈4.6 m/s · simulation scenario</text>
+<text x="532" y="1147" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#27384c">Case study  ·  Role / architecture / evaluation</text>
+<path d="M55 1184h1010" stroke="#d8e0e7"/>
+<rect x="55" y="1204" width="438" height="177" rx="0" fill="#edf1f4" stroke="#d5dee6"/>
+<path d="M73 1222L475 1363M475 1222L73 1363" stroke="#d5dee6" stroke-width="1"/>
+<rect x="67" y="1273.5" width="414" height="38" rx="0" fill="#edf1f4"/>
+<text x="80" y="1297.5" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#65768a">Existing evaluated pipeline</text>
+<text x="532" y="1233" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#14263d">Uncertainty-Aware DINO-WM</text>
+<text x="532" y="1267.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#526176">Risk-aware planning in visual world models</text>
+<text x="532" y="1329" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#526176">Wall benchmark · report-linked results</text>
+<text x="532" y="1365" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#27384c">Case study  ·  Role / architecture / evaluation</text>
+<path d="M55 1402h1010" stroke="#d8e0e7"/>
+<rect x="55" y="1422" width="438" height="177" rx="0" fill="#edf1f4" stroke="#d5dee6"/>
+<path d="M73 1440L475 1581M475 1440L73 1581" stroke="#d5dee6" stroke-width="1"/>
+<rect x="67" y="1491.5" width="414" height="38" rx="0" fill="#edf1f4"/>
+<text x="80" y="1515.5" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#65768a">Existing network concept figure</text>
+<text x="532" y="1451" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#14263d">GNN-Based r-Robustness</text>
+<text x="532" y="1485.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#526176">Communication-aware multi-robot coordination</text>
+<text x="532" y="1547" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#526176">Ongoing research · concept illustration</text>
+<text x="532" y="1583" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#27384c">Case study  ·  Role / architecture / evaluation</text>
+<path d="M55 1620h1010" stroke="#d8e0e7"/>
+<rect x="55" y="1640" width="438" height="177" rx="0" fill="#edf1f4" stroke="#d5dee6"/>
+<path d="M73 1658L475 1799M475 1658L73 1799" stroke="#d5dee6" stroke-width="1"/>
+<rect x="67" y="1709.5" width="414" height="38" rx="0" fill="#edf1f4"/>
+<text x="80" y="1733.5" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#65768a">Planned architecture · no demo supplied</text>
+<text x="532" y="1669" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#14263d">ORBITS 001</text>
+<text x="532" y="1703.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#526176">Urban airspace intelligence simulator</text>
+<text x="532" y="1765" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#526176">Independent project · in development</text>
+<text x="532" y="1801" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#27384c">Case study  ·  Role / architecture / evaluation</text>
+<path d="M55 1838h1010" stroke="#d8e0e7"/>
+<path d="M55 1904h1010" stroke="#d8e0e7"/>
+<text x="55" y="1944" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#27384c">Research &amp; Publications</text>
+<text x="55" y="1981" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#27384c">PREPRINTS</text>
+<text x="55" y="2010.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" fill="#14263d">SEAMLiS: Visibility-Aware Safety for Perception-Limited Multi-Robot Exploration</text>
+<text x="55" y="2061" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#27384c">Authors · arXiv preprint · 2026       Paper / Project</text>
+<text x="55" y="2095" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#526176">Also: Manuscripts in preparation / Ongoing research</text>
+<path d="M55 2121h1010" stroke="#d8e0e7"/>
+<text x="55" y="2160" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#27384c">Experience</text>
+<text x="55" y="2199" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" fill="#27384c">Apple  ·  Product Design Engineering Intern</text>
+<text x="55" y="2228" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#27384c">Bellwether Industries   /   DASC   /   Zoetic   /   SAM   /   Nottingham</text>
+<path d="M55 2252h1010" stroke="#d8e0e7"/>
+<text x="55" y="2289" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#27384c">Education</text>
+<text x="55" y="2323" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#27384c">University of Michigan  ·  M.S. Mechanical Engineering / Robotics</text>
+<text x="55" y="2351" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#27384c">University of Nottingham  ·  B.Eng. / Honours &amp; Scholarships</text>
+<path d="M55 2378h1010" stroke="#d8e0e7"/>
+<text x="55" y="2416" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#27384c">Selected news &amp; contact</text>
+<text x="55" y="2449" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#27384c">Recent milestones    ·    szlin@umich.edu    ·    GitHub    ·    LinkedIn</text>
+<text x="55" y="2483" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="600" fill="#27384c">CV: PhD / Robotics / Mechanical Engineering     ·     All Projects</text>
+<text x="55" y="2506" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#526176">B  /  Flight Systems  ·  Layout proposal</text>
+</svg>
