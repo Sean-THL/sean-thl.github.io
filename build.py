@@ -37,13 +37,13 @@ def inline(value):
 
 
 def page_head(title, prefix=""):
-    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="{escape(data['meta_description'])}"><title>{escape(title)} | {escape(data['short_name'])}</title><link rel="stylesheet" href="{prefix}style.css?v=report-case-studies-1"><script src="{prefix}script.js?v=personal-map-static-3" defer></script></head><body><a class="skip" href="#main">Skip to content</a>'''
+    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="{escape(data['meta_description'])}"><title>{escape(title)} | {escape(data['short_name'])}</title><link rel="stylesheet" href="{prefix}style.css?v=portfolio-v2"><script src="{prefix}script.js?v=portfolio-v2" defer></script></head><body><a class="skip" href="#main">Skip to content</a>'''
 
 
 def sidebar(prefix=""):
     nav = f'<a href="{prefix}about/">About Me</a><a href="{prefix}index.html#research">Research</a><a href="{prefix}projects/">Projects</a><a href="{prefix}index.html#resume">CV</a>'
     previous_role = f'<p class="previous-role"><a href="{prefix}{escape(data["previous_role_url"])}">{escape(data["previous_role"])}</a></p>'
-    return f'''<aside class="sidebar"><a class="portrait-link" href="{prefix}index.html"><img class="portrait" src="{prefix}assets/{escape(data['profile_image'])}" alt="{escape(data['profile_image_alt'])}" width="200" height="200"></a><h1>{escape(data['short_name'])}</h1><p class="full-name">{escape(data['name'])}</p><p class="position"><span>{escape(data['role'])}</span><span>{escape(data['program'])}</span><strong>{escape(data['university'])}</strong></p>{previous_role}<nav aria-label="Main navigation">{nav}</nav><div class="socials"><a href="{escape(data['github'])}" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1-4-2-6-2m12 5v-4c0-1-.2-1.8-.8-2.3 3-.3 6-1.5 6-5.6 0-1.2-.4-2.3-1.1-3.1.1-.8.1-1.8-.5-3-1.8-.1-3.2.9-3.8 1.3a13 13 0 0 0-6.8 0C7.4 4.9 6 3.9 4.2 4c-.6 1.2-.6 2.2-.5 3C3 7.8 2.6 8.9 2.6 10.1c0 4.1 3 5.3 6 5.6-.5.5-.8 1.3-.8 2.3v4"/></svg></a><a href="{escape(data['linkedin'])}" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 10v7m0-10v.1M11 17v-7m0 3c0-4 6-4 6 0v4"/></svg></a><a href="mailto:{escape(data['email'])}" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg></a></div><a class="email" href="mailto:{escape(data['email'])}">{escape(data['email'])}</a><p class="location">{escape(data['location'])}</p><button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">Dark mode</button></aside>'''
+    return f'''<aside class="sidebar"><a class="portrait-link" href="{prefix}index.html"><img class="portrait" src="{prefix}assets/{escape(data['profile_image'])}" alt="{escape(data['profile_image_alt'])}" width="200" height="200"></a><p class="site-brand">{escape(data['short_name'])}</p><p class="full-name">{escape(data['name'])}</p><p class="position"><span>{escape(data['role'])}</span><span>{escape(data['program'])}</span><strong>{escape(data['university'])}</strong></p>{previous_role}<nav aria-label="Main navigation">{nav}</nav><div class="socials"><a href="{escape(data['github'])}" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1-4-2-6-2m12 5v-4c0-1-.2-1.8-.8-2.3 3-.3 6-1.5 6-5.6 0-1.2-.4-2.3-1.1-3.1.1-.8.1-1.8-.5-3-1.8-.1-3.2.9-3.8 1.3a13 13 0 0 0-6.8 0C7.4 4.9 6 3.9 4.2 4c-.6 1.2-.6 2.2-.5 3C3 7.8 2.6 8.9 2.6 10.1c0 4.1 3 5.3 6 5.6-.5.5-.8 1.3-.8 2.3v4"/></svg></a><a href="{escape(data['linkedin'])}" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 10v7m0-10v.1M11 17v-7m0 3c0-4 6-4 6 0v4"/></svg></a><a href="mailto:{escape(data['email'])}" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg></a></div><a class="email" href="mailto:{escape(data['email'])}">{escape(data['email'])}</a><p class="location">{escape(data['location'])}</p><button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">Dark mode</button></aside>'''
 
 
 def footer():
@@ -172,7 +172,36 @@ def case_study_sections(project):
     return "".join(sections)
 
 
-parts = [page_head("Robotics & Mechanical Engineering"), '<div class="layout">', sidebar(), '<main id="main">']
+
+# Portfolio 2.0 home layout. Project summaries and tags are always read from content.json.
+def redesign_homepage(page):
+    sections = {m.group(1): m.group(0) for m in re.finditer(r'<section id="([^"]+)">[\s\S]*?</section>', page)}
+    hero = "<section class=\"hero\" aria-labelledby=\"hero-title\"><div class=\"hero-copy\"><p class=\"eyebrow\">Robotics · Autonomous systems</p><h1 id=\"hero-title\">Engineering autonomy<br><em>for air &amp; space.</em></h1><p class=\"hero-intro\">I'm Sean Lin, a robotics researcher and engineer at the University of Michigan. I develop safe planning, control and perception for aerial and multi-robot systems, bridging algorithms with physical hardware.</p><p class=\"hero-affiliation\">University of Michigan &nbsp; / &nbsp; Previously at Apple</p><div class=\"hero-actions\"><a class=\"primary-btn\" href=\"#projects\">Explore my work <span aria-hidden=\"true\">↓</span></a><a class=\"secondary-btn\" href=\"#resume\">View CV</a></div></div><figure class=\"hero-media\"><img src=\"assets/project-gaussian-aerial-lab.jpg\" alt=\"Aerial robot in the DASC Lab flight-testing environment\" fetchpriority=\"high\"><figcaption><span>DASC Lab · University of Michigan</span><span>Aerial robotics</span></figcaption></figure></section>"
+    orbit = "<section class=\"independent\"><div><p class=\"eyebrow\">Independent project · In development</p><h2>ORBITS 001</h2><p>Exploring how large-scale autonomous aerial vehicles can operate in urban airspace through interactive simulation. A first step toward my long-term interest in autonomous aviation and space robotics.</p><a class=\"case-link\" href=\"https://github.com/Sean-THL/ORBIT-001\">Explore the repository ↗</a></div><div class=\"independent-side\"><span>Urban airspace intelligence</span><strong>Simulate.<br>Coordinate.<br>Scale.</strong></div></section>"
+    specs = [["seamlis","Safety-critical multi-robot exploration","Hardware experiments · arXiv preprint"],["gaussian-aerial","Visual autonomy in a 3DGS simulator","90/100 simulation validation flights"],["safe-visual-navigation","Cooperative aerial transport","Four-quadrotor simulation"],["uncertainty-aware-dino-wm","Uncertainty-aware world models","723 → 299 collision events across 150 runs"],["gnn-robustness","GNN-based network robustness","Ongoing multi-robot research"],["teg-slam","TEG-SLAM","Dynamic scene mapping and tracking"]]
+    cards = []
+    for slug, title, result in specs:
+        project = projects_by_slug.get(slug)
+        if project is None:
+            continue
+        href = f'projects/{slug}/'
+        media = picture(project, cover=True)
+        if slug == "gaussian-aerial":
+            media = '<img src="assets/project-gaussian-aerial-lab.jpg" alt="Aerial robot in the DASC flight-testing laboratory" loading="lazy">'
+        if slug == "safe-visual-navigation":
+            media = media.replace('autoplay muted loop playsinline preload="metadata"', 'muted loop playsinline preload="none"').replace('aria-hidden="true"', 'aria-label="Simulated cooperative transport"')
+        note = '<span class="visual-note">Concept illustration</span>' if slug in ("gnn-robustness", "uncertainty-aware-dino-wm") else ""
+        tags = "".join(f'<span>{escape(tag)}</span>' for tag in project["keywords"])
+        desc = inline(project.get("card_summary", project["summary"]))
+        cards.append(f'<article class="feature-card"><a class="media" href="{href}" aria-label="View {escape(title)} project">{media}</a><div class="feature-copy">{note}<p class="feature-result">{escape(result)}</p><h3><a href="{href}">{escape(title)}</a></h3><p>{desc}</p><div class="tags">{tags}</div><a class="case-link" href="{href}">View case study <span aria-hidden="true">↗</span></a></div></article>')
+    feature = '<section id="projects" class="featured"><header class="section-head"><div><p class="eyebrow">Selected work</p><h2>Engineering &amp; research</h2></div><a class="case-link" href="projects/">All ' + str(len(data["projects"])) + ' projects ↗</a></header><div class="feature-grid">' + "".join(cards) + '</div></section>'
+    research = sections["research"].replace("<h2>Research &amp; Publications</h2>", "<h2>Research &amp; publications</h2><h3 class=\"subsection-title\">Publications &amp; manuscripts</h3>").replace('<article class="media-row publication"><a class="media" href="projects/gaussian-aerial/"','<h3 class="subsection-title">Ongoing and previous research</h3><article class="media-row publication"><a class="media" href="projects/gaussian-aerial/"')
+    about = sections["about"].replace("<h2>About</h2>", "<h2>About me</h2>").replace("</section>", '<a class="case-link" href="about/">More about me ↗</a></section>')
+    footer_v2 = f'<footer>{escape(data["footer"]["copyright"])}<span><a href="mailto:{escape(data["email"])}">Email</a> · <a href="{escape(data["github"])}">GitHub</a> · <a href="{escape(data["linkedin"])}">LinkedIn</a></span></footer>'
+    main = '<main id="main">' + hero + feature + research + orbit + sections["experience"] + about + sections["education"] + sections["skills"] + sections["news"] + sections["resume"] + footer_v2 + '</main>'
+    return re.sub(r'<main id="main">[\s\S]*?</main>', lambda _: main, page).replace('<body>', '<body class="home-v2">').replace('href="index.html#research"', 'href="#research"').replace('href="index.html#resume"', 'href="#resume"')
+
+parts = [page_head("Robotics & Autonomous Systems"), '<div class="layout">', sidebar(), '<main id="main">']
 parts += ['<section id="about"><h2>About</h2>'] + [f'<p>{inline(text)}</p>' for text in data["about"]]
 parts += [f'<p class="interest-line"><strong>Research interests</strong> &nbsp; {escape(" · ".join(data["research_interests"]))}</p></section>']
 parts += ['<section id="news"><h2>News</h2><ul class="news">'] + [f'<li><span class="news-date">{escape(item["date"])}</span><span>{inline(item["text"])}</span></li>' for item in data["news"]]
@@ -200,7 +229,7 @@ for skill in data["skills"]:
     parts.append(f'<dt>{escape(skill["category"])}</dt><dd>{escape(skill["items"])}</dd>')
 parts += ['</dl></section><section id="resume"><h2>Résumé</h2><p>Download a résumé:</p><div class="resume-links">'] + [f'<a href="assets/{escape(item["file"])}" download>{escape(item["label"])}</a>' for item in data["resumes"]]
 parts += ['</div></section>', footer(), '</main></div></body></html>']
-(ROOT / "index.html").write_text("".join(parts), encoding="utf-8")
+(ROOT / "index.html").write_text(redesign_homepage("".join(parts)), encoding="utf-8")
 
 about_target = ROOT / "about"
 about_target.mkdir(parents=True, exist_ok=True)
