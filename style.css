@@ -131,3 +131,32 @@ section{margin:0 0 68px}footer{display:flex;justify-content:space-between;gap:20
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
 
 .hero-media img{object-position:center 82%}#projects .feature-card:nth-child(2) .media img{object-position:center 85%}
+
+/* Aerospace showcase — original conceptual imagery, labeled as such. */
+.home-v2 .hero{position:relative;display:flex;align-items:stretch;min-height:570px;background:#0c1119;border-radius:12px 12px 0 0;margin-bottom:0;isolation:isolate}
+.home-v2 .hero-copy{position:relative;z-index:2;width:57%;padding:clamp(34px,5vw,76px)}
+.home-v2 .hero h1{font-size:clamp(43px,5.2vw,79px);font-weight:650;letter-spacing:-.062em;line-height:1.04}
+.home-v2 .hero h1 em{color:#b1c7df}
+.home-v2 .hero-intro{max-width:410px}
+.home-v2 .hero-media{position:absolute;inset:0 0 0 auto;width:76%;min-height:0;background:#0c1119;z-index:0}
+.home-v2 .hero-media img{object-position:70% center;object-fit:cover}
+.home-v2 .hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0c1119 0%,rgba(12,17,25,.92) 12%,rgba(12,17,25,.5) 33%,transparent 64%);pointer-events:none}
+.home-v2 .hero-media figcaption{z-index:1;left:auto;right:20px;bottom:19px;max-width:calc(100% - 40px);padding:7px 10px;font-size:11px;line-height:1.35;color:#d5e0ec;background:#0c1119d9;border:1px solid #59728b55;border-radius:4px}
+.home-v2 #projects.featured{background:#101824;color:#eef3f9;border-radius:0 0 12px 12px;padding:40px clamp(22px,4vw,55px) 46px;border-top:1px solid #34404d}
+.home-v2 #projects .section-head h2{color:#f1f5f9;font-size:clamp(25px,3vw,37px);letter-spacing:-.04em}
+.home-v2 #projects .case-link{color:#b8d3eb}
+.home-v2 #projects .feature-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 22px}
+.home-v2 #projects .feature-card{background:#151f2b;border:1px solid #344150;border-radius:10px;overflow:hidden}
+.home-v2 #projects .feature-card .media{background:#0c1119;border-radius:0}
+.home-v2 #projects .feature-card:nth-child(-n+2) .media img{object-fit:cover;object-position:center}
+.home-v2 #projects .feature-copy{padding:23px}
+.home-v2 #projects .feature-copy h3{font-size:clamp(22px,2.3vw,30px)}
+.home-v2 #projects .feature-copy h3 a{color:#f5f7fa}
+.home-v2 #projects .feature-copy p{color:#c5d2de}
+.home-v2 #projects .feature-copy .feature-result{color:#a4c5e1}
+.home-v2 #projects .feature-copy .visual-note{color:#a9bbc9}
+.home-v2 #projects .feature-copy .tags span{color:#d6e2ec;background:#223142;border-color:#435469}
+.home-v2 #projects .feature-card .media img{transition:transform .35s ease}
+.home-v2 #projects .feature-card .media:hover img{transform:scale(1.025)}
+@media(max-width:900px){.home-v2 .hero{min-height:520px}.home-v2 .hero-copy{width:62%;padding:35px}.home-v2 .hero-media{width:78%}}
+@media(max-width:700px){.home-v2 .hero{flex-direction:column;min-height:0}.home-v2 .hero-copy{width:100%;padding:34px 25px;order:0}.home-v2 .hero-media{position:relative;width:100%;min-height:0;aspect-ratio:16/10;order:1}.home-v2 .hero-media::after{background:linear-gradient(180deg,#0c1119 0%,transparent 35%)}.home-v2 .hero-media figcaption{bottom:9px;right:9px;font-size:10px}.home-v2 #projects.featured{padding:25px 16px 28px}.home-v2 #projects .feature-grid{grid-template-columns:1fr;gap:20px}.home-v2 #projects .feature-copy{padding:20px}.home-v2 .hero h1{font-size:clamp(38px,8vw,62px)}}
