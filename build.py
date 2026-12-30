@@ -173,37 +173,42 @@ def case_study_sections(project):
 
 
 
-# Portfolio 2.0 home layout. Project summaries and tags are always read from content.json.
+# Portfolio editorial redesign. Canonical project copy and evidence remain in content.json.
 def redesign_homepage(page):
     sections = {m.group(1): m.group(0) for m in re.finditer(r'<section id="([^"]+)">[\s\S]*?</section>', page)}
-    hero = """<section class="hero" aria-labelledby="hero-title"><figure class="hero-media"><img src="assets/portfolio-hero-light-concept.png" alt="Concept rendering of a compact autonomous quadrotor in a bright aerospace product studio" fetchpriority="high"><figcaption>Illustrative hardware concept · AI-generated</figcaption></figure><div class="hero-copy"><p class="eyebrow">Sean Lin · Robotics &amp; autonomous systems</p><h1 id="hero-title">Engineering autonomy<br><em>for air &amp; space.</em></h1><p class="hero-intro">I develop safe planning, control and perception for aerial and multi-robot systems, bridging algorithms with physical hardware.</p><p class="hero-affiliation">University of Michigan &nbsp; / &nbsp; Previously at Apple</p><div class="hero-actions"><a class="primary-btn" href="#projects">Explore my work <span aria-hidden="true">↓</span></a><a class="secondary-btn" href="#resume">View CV</a></div></div></section>"""
-    orbit = "<section class=\"independent\"><div><p class=\"eyebrow\">Independent project · In development</p><h2>ORBITS 001</h2><p>Exploring how large-scale autonomous aerial vehicles can operate in urban airspace through interactive simulation. A first step toward my long-term interest in autonomous aviation and space robotics.</p><a class=\"case-link\" href=\"https://github.com/Sean-THL/ORBIT-001\">Explore the repository ↗</a></div><div class=\"independent-side\"><span>Urban airspace intelligence</span><strong>Simulate.<br>Coordinate.<br>Scale.</strong></div></section>"
-    specs = [["seamlis","Safety-Critical Autonomy","Hardware experiments · arXiv preprint"],["gaussian-aerial","Visual Sim-to-Real","90/100 simulation validation flights"],["safe-visual-navigation","Cooperative aerial transport","Four-quadrotor simulation"],["uncertainty-aware-dino-wm","Uncertainty-aware world models","723 → 299 collision events across 150 runs"],["gnn-robustness","GNN-based network robustness","Ongoing multi-robot research"],["teg-slam","TEG-SLAM","Dynamic scene mapping and tracking"]]
+    hero = f'''<section class="landing" aria-labelledby="hero-title">
+        <div class="landing-heading"><div><p class="kicker">Sean Lin / Robotics &amp; autonomous systems</p><h1 id="hero-title">Autonomy.<br>Engineered for<br><em>the real world.</em></h1></div>
+        <div class="landing-intro"><p>I develop safe, intelligent robotic systems for the air and beyond, connecting planning, control and perception with physical hardware.</p><div class="landing-actions"><a class="action-primary" href="#projects">Explore my work</a><a class="action-secondary" href="#resume">View CV</a></div></div></div>
+        <figure class="landing-visual"><img src="assets/portfolio-editorial-hero.png" alt="Illustrative research quadrotor and electronic components photographed on a light engineering studio surface" fetchpriority="high">
+        <div class="profile-overlay"><img src="assets/{escape(data['profile_image'])}" alt="{escape(data['profile_image_alt'])}"><div><strong>Sean Lin</strong><span>Robotics researcher &amp; engineer</span><span>University of Michigan</span></div></div>
+        <figcaption>Illustrative hardware concept · AI-generated</figcaption></figure>
+        <div class="affiliation-strip"><div><span>Current research</span><strong>University of Michigan</strong></div><div><span>Previous experience</span><strong>Apple · Bellwether Industries</strong></div><div><span>Based in</span><strong>Ann Arbor, Michigan</strong></div></div>
+    </section>'''
+    specs = [
+        ("seamlis","SEAMLiS","Safety-critical autonomy","Hardware validation · arXiv preprint","portfolio-swarm-concept.png","Concept visualization · AI-generated"),
+        ("gaussian-aerial","3DGS visual autonomy","Learning-based flight control","90/100 simulated validation flights","project-gaussian-aerial-lab.jpg","Flight-testing laboratory"),
+        ("safe-visual-navigation","Cooperative aerial transport","Multi-robot planning & control","Four-quadrotor simulation","project-safe-visual-navigation-transport.jpg","Simulation demonstration"),
+        ("uncertainty-aware-dino-wm","Uncertainty-aware world models","Visual planning & risk evaluation","723 → 299 collision events across 150 runs","project-uncertainty-dino-wm.png","Concept illustration"),
+        ("gnn-robustness","GNN network robustness","Distributed multi-robot systems","Ongoing research","project-gnn-robustness-navigation.png","Concept illustration"),
+        ("teg-slam","TEG-SLAM","Dynamic 3D reconstruction","Dynamic scene mapping and tracking","project-teg-slam-pipeline.png","Project pipeline")]
     cards = []
-    for slug, title, result in specs:
-        project = projects_by_slug.get(slug)
-        if project is None:
-            continue
-        href = f'projects/{slug}/'
-        media = picture(project, cover=True)
-        if slug == "seamlis":
-            media = '<img src="assets/portfolio-swarm-concept.png" alt="Illustrative multi-drone laboratory test environment" loading="lazy">'
-        if slug == "gaussian-aerial":
-            media = '<img src="assets/portfolio-visual-autonomy-concept.png" alt="Illustrative quadrotor flying through a sequence of illuminated gates" loading="lazy">' 
-        if slug == "safe-visual-navigation":
-            media = media.replace('autoplay muted loop playsinline preload="metadata"', 'muted loop playsinline preload="none"').replace('aria-hidden="true"', 'aria-label="Simulated cooperative transport"')
-        note = '<span class="visual-note">Concept illustration</span>' if slug in ("gnn-robustness", "uncertainty-aware-dino-wm") else ""
-        if slug in ("seamlis", "gaussian-aerial"):
-            note = '<span class="visual-note">Concept visualization · AI-generated</span>'
-        tags = "".join(f'<span>{escape(tag)}</span>' for tag in project["keywords"])
-        desc = inline(project.get("card_summary", project["summary"]))
-        cards.append(f'<article class="feature-card"><a class="media" href="{href}" aria-label="View {escape(title)} project">{media}</a><div class="feature-copy">{note}<p class="feature-result">{escape(result)}</p><h3><a href="{href}">{escape(title)}</a></h3><p>{desc}</p><div class="tags">{tags}</div><a class="case-link" href="{href}">View case study <span aria-hidden="true">↗</span></a></div></article>')
-    feature = '<section id="projects" class="featured"><header class="section-head"><div><h2>Selected engineering &amp; research</h2></div><a class="case-link" href="projects/">All ' + str(len(data["projects"])) + ' projects ↗</a></header><div class="feature-grid">' + "".join(cards) + '</div></section>'
-    research = sections["research"].replace("<h2>Research &amp; Publications</h2>", "<h2>Research &amp; publications</h2><h3 class=\"subsection-title\">Publications &amp; manuscripts</h3>").replace('<article class="media-row publication"><a class="media" href="projects/gaussian-aerial/"','<h3 class="subsection-title">Ongoing and previous research</h3><article class="media-row publication"><a class="media" href="projects/gaussian-aerial/"')
-    about = sections["about"].replace("<h2>About</h2>", "<h2>About me</h2>").replace("</section>", '<a class="case-link" href="about/">More about me ↗</a></section>')
-    footer_v2 = f'<footer>{escape(data["footer"]["copyright"])}<span><a href="mailto:{escape(data["email"])}">Email</a> · <a href="{escape(data["github"])}">GitHub</a> · <a href="{escape(data["linkedin"])}">LinkedIn</a></span></footer>'
-    main = '<main id="main">' + hero + feature + research + orbit + sections["experience"] + about + sections["education"] + sections["skills"] + sections["news"] + sections["resume"] + footer_v2 + '</main>'
-    return re.sub(r'<main id="main">[\s\S]*?</main>', lambda _: main, page).replace('<body>', '<body class="home-v2">').replace('style.css?v=portfolio-v2', 'style.css?v=portfolio-v2-light-profile').replace('href="index.html#research"', 'href="#research"').replace('href="index.html#resume"', 'href="#resume"')
+    for i,(slug,title,discipline,result,asset,note) in enumerate(specs):
+        project=projects_by_slug[slug]
+        href=f'projects/{slug}/'
+        desc=inline(project.get("card_summary",project["summary"]))
+        visual=f'<img src="assets/{asset}" alt="{escape(title)} — {escape(note)}" loading="lazy">'
+        fit="photo" if i<3 else "diagram"
+        cards.append(f'''<article class="showcase-project {fit}"><a class="showcase-media" href="{href}" aria-label="View {escape(title)} case study">{visual}<span class="media-caption">{escape(note)}</span></a><div class="showcase-copy"><p class="discipline">{escape(discipline)}</p><h3><a href="{href}">{escape(title)}</a></h3><p class="showcase-result">{escape(result)}</p><p class="showcase-description">{desc}</p><a class="text-link" href="{href}">Read case study <span aria-hidden="true">→</span></a></div></article>''')
+    work = '<section id="projects" class="showcase"><div class="section-intro"><div><p class="kicker">Selected work</p><h2>From theory<br>to flight.</h2></div><div><p>Six projects across safe autonomy, visual intelligence and multi-robot coordination.</p><a class="text-link" href="projects/">Explore all '+str(len(data["projects"]))+' projects <span aria-hidden="true">→</span></a></div></div><div class="showcase-grid">'+"".join(cards)+'</div></section>'
+    research = sections["research"].replace("<h2>Research &amp; Publications</h2>",'<div class="section-intro"><div><p class="kicker">Research</p><h2>Research &amp;<br>publications.</h2></div><p>Published, ongoing and earlier work.</p></div>')
+    experience = sections["experience"].replace("<h2>Experience</h2>",'<div class="section-intro"><div><p class="kicker">Background</p><h2>Where I’ve<br>worked.</h2></div><p>Industry engineering and research experience.</p></div>')
+    about = sections["about"].replace("<h2>About</h2>",'<h2>About me.</h2>').replace("</section>",'<a class="text-link" href="about/">More about me <span aria-hidden="true">→</span></a></section>')
+    orbit = '''<section class="orbit-feature"><div class="orbit-content"><p class="kicker">Independent project · In development</p><h2>ORBITS 001</h2><p>Exploring how large-scale autonomous aerial vehicles can operate in urban airspace through interactive simulation.</p><a class="text-link" href="https://github.com/Sean-THL/ORBIT-001">Explore repository <span aria-hidden="true">→</span></a></div><div class="orbit-art"><img src="assets/portfolio-visual-autonomy-concept.png" alt="Concept visualization of autonomous flight through illuminated gates" loading="lazy"><span>Concept visualization · AI-generated</span></div></section>'''
+    # Keep the complete source material accessible without turning the landing page into a long CV.
+    background = '<div class="background-grid">'+sections["education"]+sections["skills"]+'</div>'+sections["news"]
+    contact = '<section id="resume" class="contact-panel"><div><p class="kicker">Get in touch</p><h2>Let’s build<br>what’s next.</h2><a class="contact-email" href="mailto:'+escape(data["email"])+'">'+escape(data["email"])+'</a></div><div><h3>Download résumé</h3><div class="resume-links">'+ "".join(f'<a href="assets/{escape(item["file"])}" download>{escape(item["label"])}</a>' for item in data["resumes"])+'</div><div class="contact-social"><a href="'+escape(data["github"])+'">GitHub</a><a href="'+escape(data["linkedin"])+'">LinkedIn</a></div></div></section>'
+    main='<main id="main">'+hero+work+research+orbit+experience+'<div class="about-feature"><div class="about-photo"><img src="assets/'+escape(data["profile_image"])+'" alt="'+escape(data["profile_image_alt"])+'" loading="lazy"></div>'+about+'</div>'+background+contact+footer()+'</main>'
+    return re.sub(r'<main id="main">[\s\S]*?</main>',lambda _:main,page).replace('<body>', '<body class="home-editorial">').replace('style.css?v=portfolio-v2','style.css?v=portfolio-editorial').replace('script.js?v=portfolio-v2','script.js?v=portfolio-editorial').replace('href="index.html#research"','href="#research"').replace('href="index.html#resume"','href="#resume"')
 
 parts = [page_head("Robotics & Autonomous Systems"), '<div class="layout">', sidebar(), '<main id="main">']
 parts += ['<section id="about"><h2>About</h2>'] + [f'<p>{inline(text)}</p>' for text in data["about"]]
